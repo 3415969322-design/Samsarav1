@@ -56,7 +56,7 @@ export function TodoList({
   }
 
   return (
-    <section className="space-y-3">
+    <section className="samsara-content-list space-y-3">
       {todos.map((todo) => {
         const tags = todoTags.get(todo.id) ?? [];
 

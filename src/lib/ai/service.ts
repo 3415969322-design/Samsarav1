@@ -4,7 +4,6 @@ import { LocalAIProvider } from "@/lib/ai/providers/local";
 import { OpenAICompatibleProvider } from "@/lib/ai/providers/openai-compatible";
 import type {
   AIChatMessage,
-  AIChatRequest,
   AIChatResponse,
   AIContextItem,
   AIProvider,
@@ -25,6 +24,26 @@ function createAIProvider(): AIProvider {
 export class AIService {
   constructor(private readonly provider: AIProvider) {}
 
+  get providerName() {
+    return this.provider.name;
+  }
+
+  async complete({
+    messages,
+    systemPrompt,
+    temperature = 0.2,
+  }: {
+    messages: AIChatMessage[];
+    systemPrompt: string;
+    temperature?: number;
+  }): Promise<AIChatResponse> {
+    return this.provider.chat({
+      messages: [{ content: systemPrompt, role: "system" }, ...messages],
+      model: env.AI_MODEL,
+      temperature,
+    });
+  }
+
   async chat({
     context = [],
     messages,
@@ -33,19 +52,7 @@ export class AIService {
     messages: AIChatMessage[];
   }): Promise<AIChatResponse> {
     const systemPrompt = this.buildSystemPrompt(context);
-    const request: AIChatRequest = {
-      context,
-      messages: [
-        {
-          content: systemPrompt,
-          role: "system",
-        },
-        ...messages,
-      ],
-      model: env.AI_MODEL,
-    };
-
-    return this.provider.chat(request);
+    return this.complete({ messages, systemPrompt, temperature: 0.4 });
   }
 
   private buildSystemPrompt(context: AIContextItem[]) {

@@ -139,7 +139,7 @@ export default async function ExamWrongbookPage({
       ) : wrongRecords.length === 0 ? (
         <EmptyState textKey="exam.emptyWrongbook" />
       ) : (
-        <div className="grid gap-3 xl:grid-cols-2">
+        <div className="samsara-content-list grid gap-3 xl:grid-cols-2">
           {wrongRecords.map((record) => {
             const normalizedQuestion = normalizeStoredQuestion(record.question);
             const answer = normalizedQuestion.answer;

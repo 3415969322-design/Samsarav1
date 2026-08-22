@@ -41,7 +41,7 @@ export default async function SearchPage({
         </form>
       </section>
 
-      <section className="space-y-3">
+      <section className="samsara-content-list space-y-3">
         {!q ? (
           <div className="rounded-lg border border-line bg-panel p-6 text-sm text-muted">
             <T k="search.empty" />

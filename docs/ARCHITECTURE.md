@@ -27,11 +27,12 @@ The database stores durable metadata and content. Files are stored through `Stor
 
 - `StorageProvider`: Local is implemented. R2, S3, and Supabase Storage are reserved.
 - `AIProvider`: Local fallback and OpenAI-compatible provider boundary are implemented.
+- `FundDataProvider`: AKShare runs in a separate Python worker so market backfills cannot block Vercel requests.
 - `AIContextProvider`: Context interfaces exist for Diary, Todo, Documents, Files, and system context. v1.0 does not implement knowledge retrieval or RAG.
 
 ## Security Model
 
-v1.0 uses a single owner account, password hash with scrypt, HTTP-only session cookies, protected OS routes, and user-scoped database queries.
+Samsara uses email/password accounts, password hashes with scrypt, HTTP-only session cookies, protected OS routes, and user-scoped database queries. Fund watchlists, plans, portfolios, reports, alerts, and backtests are isolated by `userId`; shared public market records remain read-only to users.
 
 ## Release Standard
 

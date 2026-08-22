@@ -4,7 +4,10 @@ export type AIIntent =
   | "planTodos"
   | "organizeFiles"
   | "studyAssistant"
-  | "searchKnowledge";
+  | "searchKnowledge"
+  | "analyzeFund"
+  | "analyzeFinancialNews"
+  | "generateFundReport";
 
 export type AIModule =
   | "dashboard"
@@ -12,9 +15,10 @@ export type AIModule =
   | "notes"
   | "diary"
   | "files"
-  | "ai";
+  | "ai"
+  | "funds";
 
-export type AIContextSource = "diary" | "todo" | "document" | "file" | "system";
+export type AIContextSource = "diary" | "todo" | "document" | "file" | "fund" | "system";
 
 export type AIContextItem = {
   id: string;
@@ -31,7 +35,7 @@ export type AIRequestContext = {
   input: Record<string, unknown>;
   contextItems?: AIContextItem[];
   relatedEntity?: {
-    type: "todo" | "note" | "diary" | "file";
+    type: "todo" | "note" | "diary" | "file" | "fund";
     id: string;
   };
 };

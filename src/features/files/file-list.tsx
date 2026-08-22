@@ -47,7 +47,7 @@ export function FileList({
 }) {
   return (
     <section className="grid min-w-0 gap-4 xl:grid-cols-[22rem_1fr]">
-      <aside className="space-y-2 rounded-xl border border-line bg-panel p-3 shadow-sm">
+      <aside className="samsara-content-list space-y-2 rounded-xl border border-line bg-panel p-3 shadow-sm">
         {files.length === 0 ? (
           <EmptyState className="py-6" textKey="files.empty" />
         ) : (

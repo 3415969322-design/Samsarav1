@@ -70,6 +70,7 @@ enum AIModule {
   DIARY
   FILES
   AI
+  FUNDS
 }
 
 enum AIIntent {
@@ -79,6 +80,116 @@ enum AIIntent {
   ORGANIZE_FILES
   STUDY_ASSISTANT
   SEARCH_KNOWLEDGE
+  ANALYZE_FUND
+  ANALYZE_FINANCIAL_NEWS
+  GENERATE_FUND_REPORT
+}
+
+enum FundMarket {
+  CN_OTC
+  CN_EXCHANGE
+  HK
+  US
+  GLOBAL
+}
+
+enum FundType {
+  EQUITY
+  BOND
+  MIXED
+  INDEX
+  ETF
+  QDII
+  MONEY
+  COMMODITY
+  FOF
+  OTHER
+}
+
+enum FundRiskLevel {
+  LOW
+  MEDIUM_LOW
+  MEDIUM
+  MEDIUM_HIGH
+  HIGH
+  UNKNOWN
+}
+
+enum FundSignal {
+  STRONG_BUY
+  BUY
+  HOLD
+  REDUCE
+  SELL
+}
+
+enum ForecastHorizon {
+  DAY_7
+  DAY_30
+  DAY_90
+}
+
+enum MarketInstrumentType {
+  INDEX
+  COMMODITY
+  FX
+  RATE
+}
+
+enum NewsSentiment {
+  POSITIVE
+  NEUTRAL
+  NEGATIVE
+}
+
+enum PortfolioTransactionType {
+  BUY
+  SELL
+  DIVIDEND
+  FEE
+  ADJUSTMENT
+}
+
+enum ProviderHealthStatus {
+  UNKNOWN
+  HEALTHY
+  DEGRADED
+  FAILED
+}
+
+enum FundJobType {
+  FUND_SYNC
+  NEWS_SYNC
+  MARKET_SYNC
+  ANALYSIS
+  REPORT
+  NOTIFICATION
+  BACKTEST
+}
+
+enum FundJobStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+enum NotificationChannel {
+  EMAIL
+}
+
+enum NotificationDeliveryStatus {
+  PENDING
+  SENT
+  FAILED
+  SKIPPED
+}
+
+enum BacktestStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
 }
 
 enum ExamQuestionType {
@@ -105,6 +216,58 @@ enum ExamSourceStatus {
   FAILED
 }
 
+enum VocabularySourceStatus {
+  PREVIEW
+  IMPORTED
+  FAILED
+}
+
+enum VocabularyTermType {
+  WORD
+  PHRASE
+}
+
+enum VocabularyDifficulty {
+  BASIC
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum VocabularyLearningStatus {
+  NEW
+  LEARNING
+  REVIEW
+  MASTERED
+}
+
+enum VocabularyEnrichmentStatus {
+  PENDING
+  COMPLETE
+  PARTIAL
+  FAILED
+}
+
+enum VocabularyReviewMode {
+  FLASHCARD
+  EN_TO_DEFINITION
+  DEFINITION_TO_EN
+  SPELLING
+  SENTENCE
+  FAMILIARITY
+}
+
+enum VocabularyRating {
+  AGAIN
+  HARD
+  GOOD
+  EASY
+}
+
+enum VocabularyPronunciation {
+  UK
+  US
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -123,12 +286,45 @@ model User {
   tags      Tag[]
   todos     Todo[]
 
-  examAnswers         ExamAnswer[]
-  examKnowledgePoints ExamKnowledgePoint[]
+  examAnswers          ExamAnswer[]
+  examKnowledgePoints  ExamKnowledgePoint[]
   examPracticeSessions ExamPracticeSession[]
-  examQuestions       ExamQuestion[]
-  examSources         ExamSource[]
-  examWrongRecords    ExamWrongRecord[]
+  examQuestions        ExamQuestion[]
+  examSources          ExamSource[]
+  examWrongRecords     ExamWrongRecord[]
+
+  vocabularyCandidates  VocabularyCandidate[]
+  vocabularyOccurrences VocabularyOccurrence[]
+  vocabularyReviews     VocabularyReview[]
+  vocabularySettings    VocabularySetting?
+  vocabularySources     VocabularySource[]
+  vocabularyWords       UserVocabulary[]
+
+  backtests              FundBacktest[]
+  dailyFundReports       DailyFundReport[]
+  fundPlans              UserFundPlan[]
+  fundWatchlist          UserFundWatch[]
+  notificationDeliveries NotificationDelivery[]
+  notificationPreference NotificationPreference?
+  portfolioAccounts      PortfolioAccount[]
+  portfolioSnapshots     PortfolioSnapshot[]
+  portfolioTransactions  PortfolioTransaction[]
+  pythonLabProgress      PythonLabProgress?
+}
+
+model PythonLabProgress {
+  id                   String   @id @default(cuid())
+  userId               String   @unique
+  currentMissionId     String   @default("identity")
+  completedMissionIds  Json     @default("[]")
+  unlockedCapabilities Json     @default("[]")
+  codeByMission        Json     @default("{}")
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([updatedAt])
 }
 
 model Setting {
@@ -303,12 +499,12 @@ model ExamSource {
   createdAt    DateTime         @default(now())
   updatedAt    DateTime         @updatedAt
 
-  answers         ExamAnswer[]
-  knowledgePoints ExamKnowledgePoint[]
+  answers          ExamAnswer[]
+  knowledgePoints  ExamKnowledgePoint[]
   practiceSessions ExamPracticeSession[]
-  questions       ExamQuestion[]
-  user            User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
-  wrongRecords    ExamWrongRecord[]
+  questions        ExamQuestion[]
+  user             User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  wrongRecords     ExamWrongRecord[]
 
   @@index([userId, status, createdAt])
   @@index([userId, contentHash])
@@ -360,16 +556,16 @@ model ExamQuestion {
 }
 
 model ExamPracticeSession {
-  id        String           @id @default(cuid())
-  userId    String
-  sourceId  String?
-  mode      ExamPracticeMode
+  id                String           @id @default(cuid())
+  userId            String
+  sourceId          String?
+  mode              ExamPracticeMode
   questionOrderJson Json
-  total     Int              @default(0)
-  correct   Int              @default(0)
-  score     Float            @default(0)
-  createdAt DateTime         @default(now())
-  updatedAt DateTime         @updatedAt
+  total             Int              @default(0)
+  correct           Int              @default(0)
+  score             Float            @default(0)
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
 
   answers ExamAnswer[]
   source  ExamSource?  @relation(fields: [sourceId], references: [id], onDelete: SetNull)
@@ -390,11 +586,11 @@ model ExamAnswer {
   isCorrect        Boolean
   createdAt        DateTime @default(now())
 
-  knowledgePoint ExamKnowledgePoint?  @relation(fields: [knowledgePointId], references: [id], onDelete: SetNull)
-  question       ExamQuestion         @relation(fields: [questionId], references: [id], onDelete: Cascade)
-  session        ExamPracticeSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
-  source         ExamSource           @relation(fields: [sourceId], references: [id], onDelete: Cascade)
-  user           User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  knowledgePoint ExamKnowledgePoint? @relation(fields: [knowledgePointId], references: [id], onDelete: SetNull)
+  question       ExamQuestion        @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  session        ExamPracticeSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  source         ExamSource          @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  user           User                @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([sessionId, questionId])
   @@index([userId, isCorrect, createdAt])
@@ -421,4 +617,657 @@ model ExamWrongRecord {
   @@unique([userId, questionId])
   @@index([userId, lastWrongAt])
   @@index([knowledgePointId])
+}
+
+model VocabularySource {
+  id              String                 @id @default(cuid())
+  userId          String
+  filename        String
+  mimeType        String                 @default("text/plain")
+  size            BigInt
+  encoding        String
+  contentText     String                 @db.Text
+  contentHash     String
+  status          VocabularySourceStatus @default(PREVIEW)
+  rawTokenCount   Int                    @default(0)
+  uniqueTermCount Int                    @default(0)
+  phraseCount     Int                    @default(0)
+  errorMessage    String?
+  importedAt      DateTime?
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+
+  candidates  VocabularyCandidate[]
+  occurrences VocabularyOccurrence[]
+  user        User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, contentHash])
+  @@index([userId, status, createdAt])
+}
+
+model VocabularyLexeme {
+  id                String                     @id @default(cuid())
+  term              String
+  lemma             String
+  normalizedKey     String                     @unique
+  type              VocabularyTermType
+  phoneticUk        String?
+  phoneticUs        String?
+  audioUk           String?
+  audioUs           String?
+  partsOfSpeech     Json?
+  chineseDefinition String?                    @db.Text
+  englishDefinition String?                    @db.Text
+  examplesJson      Json?
+  collocationsJson  Json?
+  synonymsJson      Json?
+  antonymsJson      Json?
+  morphology        String?                    @db.Text
+  memoryHint        String?                    @db.Text
+  difficulty        VocabularyDifficulty
+  cefr              String?
+  frequencyBand     Int?
+  examTagsJson      Json?
+  dataSource        String?
+  enrichmentStatus  VocabularyEnrichmentStatus @default(PENDING)
+  lastEnrichedAt    DateTime?
+  createdAt         DateTime                   @default(now())
+  updatedAt         DateTime                   @updatedAt
+
+  candidates VocabularyCandidate[]
+  userWords  UserVocabulary[]
+
+  @@index([type, difficulty])
+  @@index([enrichmentStatus, updatedAt])
+}
+
+model VocabularyCandidate {
+  id            String               @id @default(cuid())
+  userId        String
+  sourceId      String
+  lexemeId      String?
+  term          String
+  lemma         String
+  originalForm  String
+  normalizedKey String
+  type          VocabularyTermType
+  frequency     Int                  @default(1)
+  firstContext  String               @db.Text
+  difficulty    VocabularyDifficulty
+  cefr          String?
+  isCommon      Boolean              @default(false)
+  isProper      Boolean              @default(false)
+  selected      Boolean              @default(true)
+  invalid       Boolean              @default(false)
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  lexeme VocabularyLexeme? @relation(fields: [lexemeId], references: [id], onDelete: SetNull)
+  source VocabularySource  @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  user   User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([sourceId, normalizedKey])
+  @@index([userId, sourceId, selected])
+  @@index([sourceId, type, difficulty, frequency])
+}
+
+model UserVocabulary {
+  id                 String                   @id @default(cuid())
+  userId             String
+  lexemeId           String
+  status             VocabularyLearningStatus @default(NEW)
+  mastery            Int                      @default(0)
+  favorite           Boolean                  @default(false)
+  difficult          Boolean                  @default(false)
+  personalNote       String?                  @db.Text
+  customExample      String?                  @db.Text
+  nextReviewAt       DateTime                 @default(now())
+  intervalMinutes    Int                      @default(0)
+  easeFactor         Float                    @default(2.5)
+  repetitions        Int                      @default(0)
+  lapses             Int                      @default(0)
+  reviewCount        Int                      @default(0)
+  correctCount       Int                      @default(0)
+  wrongCount         Int                      @default(0)
+  consecutiveCorrect Int                      @default(0)
+  consecutiveWrong   Int                      @default(0)
+  lastReviewedAt     DateTime?
+  masteredAt         DateTime?
+  createdAt          DateTime                 @default(now())
+  updatedAt          DateTime                 @updatedAt
+
+  lexeme      VocabularyLexeme       @relation(fields: [lexemeId], references: [id], onDelete: Restrict)
+  occurrences VocabularyOccurrence[]
+  reviews     VocabularyReview[]
+  user        User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lexemeId])
+  @@index([userId, status, nextReviewAt])
+  @@index([userId, difficult, favorite])
+}
+
+model VocabularyOccurrence {
+  id               String   @id @default(cuid())
+  userId           String
+  sourceId         String
+  userVocabularyId String
+  originalForm     String
+  context          String   @db.Text
+  frequency        Int      @default(1)
+  createdAt        DateTime @default(now())
+
+  source         VocabularySource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userVocabulary UserVocabulary   @relation(fields: [userVocabularyId], references: [id], onDelete: Cascade)
+
+  @@unique([sourceId, userVocabularyId])
+  @@index([userId, sourceId])
+}
+
+model VocabularyReview {
+  id                    String               @id @default(cuid())
+  userId                String
+  userVocabularyId      String
+  mode                  VocabularyReviewMode
+  answer                String?              @db.Text
+  correct               Boolean
+  rating                VocabularyRating?
+  durationMs            Int                  @default(0)
+  intervalBeforeMinutes Int                  @default(0)
+  intervalAfterMinutes  Int                  @default(0)
+  masteryBefore         Int                  @default(0)
+  masteryAfter          Int                  @default(0)
+  createdAt             DateTime             @default(now())
+
+  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userVocabulary UserVocabulary @relation(fields: [userVocabularyId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userVocabularyId, createdAt])
+  @@index([userId, mode, correct])
+}
+
+model VocabularySetting {
+  id                    String                  @id @default(cuid())
+  userId                String                  @unique
+  dailyNewWords         Int                     @default(10)
+  dailyReviewLimit      Int                     @default(50)
+  preferFrequent        Boolean                 @default(true)
+  preferDifficult       Boolean                 @default(true)
+  showChinese           Boolean                 @default(true)
+  autoplayPronunciation Boolean                 @default(false)
+  pronunciation         VocabularyPronunciation @default(US)
+  spellingTest          Boolean                 @default(true)
+  sentenceTest          Boolean                 @default(true)
+  reminderEnabled       Boolean                 @default(false)
+  dailyGoalMinutes      Int                     @default(15)
+  createdAt             DateTime                @default(now())
+  updatedAt             DateTime                @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Fund {
+  id            String        @id @default(cuid())
+  code          String
+  market        FundMarket    @default(CN_OTC)
+  name          String
+  type          FundType      @default(OTHER)
+  company       String?
+  riskLevel     FundRiskLevel @default(UNKNOWN)
+  currency      String        @default("CNY")
+  benchmarkCode String?
+  provider      String
+  providerId    String?
+  metadataJson  Json?
+  active        Boolean       @default(true)
+  lastSyncedAt  DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  analyses           FundAnalysis[]
+  backtestItems      FundBacktestAllocation[]
+  forecasts          FundForecast[]
+  metrics            FundMetricSnapshot[]
+  navHistory         FundNavDaily[]
+  newsImpacts        NewsFundImpact[]
+  planAllocations    FundPlanAllocation[]
+  portfolioSnapshots PortfolioSnapshot[]
+  transactions       PortfolioTransaction[]
+  watchers           UserFundWatch[]
+
+  @@unique([market, code])
+  @@index([name])
+  @@index([type, active])
+}
+
+model FundNavDaily {
+  id               String   @id @default(cuid())
+  fundId           String
+  tradeDate        DateTime
+  unitNav          Decimal  @db.Decimal(20, 8)
+  accumulatedNav   Decimal? @db.Decimal(20, 8)
+  adjustedNav      Decimal? @db.Decimal(20, 8)
+  dailyReturnPct   Decimal? @db.Decimal(12, 6)
+  weeklyReturnPct  Decimal? @db.Decimal(12, 6)
+  monthlyReturnPct Decimal? @db.Decimal(12, 6)
+  yearlyReturnPct  Decimal? @db.Decimal(12, 6)
+  totalNetAssets   Decimal? @db.Decimal(28, 4)
+  source           String
+  rawJson          Json?
+  fetchedAt        DateTime @default(now())
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  fund Fund @relation(fields: [fundId], references: [id], onDelete: Cascade)
+
+  @@unique([fundId, tradeDate])
+  @@index([tradeDate])
+  @@index([fundId, fetchedAt])
+}
+
+model MarketInstrument {
+  id           String               @id @default(cuid())
+  symbol       String               @unique
+  name         String
+  type         MarketInstrumentType
+  currency     String
+  provider     String
+  providerId   String?
+  metadataJson Json?
+  active       Boolean              @default(true)
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+
+  quotes MarketQuoteDaily[]
+
+  @@index([type, active])
+}
+
+model MarketQuoteDaily {
+  id           String   @id @default(cuid())
+  instrumentId String
+  tradeDate    DateTime
+  open         Decimal? @db.Decimal(20, 8)
+  high         Decimal? @db.Decimal(20, 8)
+  low          Decimal? @db.Decimal(20, 8)
+  close        Decimal  @db.Decimal(20, 8)
+  changePct    Decimal? @db.Decimal(12, 6)
+  volume       Decimal? @db.Decimal(28, 4)
+  source       String
+  rawJson      Json?
+  fetchedAt    DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  instrument MarketInstrument @relation(fields: [instrumentId], references: [id], onDelete: Cascade)
+
+  @@unique([instrumentId, tradeDate])
+  @@index([tradeDate])
+}
+
+model NewsArticle {
+  id           String    @id @default(cuid())
+  source       String
+  externalId   String?
+  url          String
+  title        String
+  summary      String?
+  content      String?
+  language     String    @default("zh-CN")
+  publishedAt  DateTime
+  contentHash  String    @unique
+  metadataJson Json?
+  fetchedAt    DateTime  @default(now())
+  analyzedAt   DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  fundImpacts NewsFundImpact[]
+
+  @@unique([source, externalId])
+  @@index([analyzedAt, publishedAt])
+  @@index([publishedAt])
+  @@index([source, publishedAt])
+}
+
+model NewsFundImpact {
+  id          String        @id @default(cuid())
+  articleId   String
+  fundId      String
+  sentiment   NewsSentiment
+  impactScore Int
+  confidence  Decimal       @db.Decimal(6, 5)
+  rationale   String
+  aiModel     String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  article NewsArticle @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  fund    Fund        @relation(fields: [fundId], references: [id], onDelete: Cascade)
+
+  @@unique([articleId, fundId])
+  @@index([fundId, createdAt])
+}
+
+model FundMetricSnapshot {
+  id                   String   @id @default(cuid())
+  fundId               String
+  asOfDate             DateTime
+  return7dPct          Decimal? @db.Decimal(12, 6)
+  return30dPct         Decimal? @db.Decimal(12, 6)
+  return90dPct         Decimal? @db.Decimal(12, 6)
+  volatility30dPct     Decimal? @db.Decimal(12, 6)
+  maxDrawdown90dPct    Decimal? @db.Decimal(12, 6)
+  historicalPercentile Decimal? @db.Decimal(6, 5)
+  valuationScore       Int?
+  sentimentScore       Int?
+  flowScore            Int?
+  trendScore           Int
+  calculationVersion   String
+  evidenceJson         Json
+  createdAt            DateTime @default(now())
+
+  fund      Fund           @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  forecasts FundForecast[]
+
+  @@unique([fundId, asOfDate, calculationVersion])
+  @@index([asOfDate])
+}
+
+model FundAnalysis {
+  id            String        @id @default(cuid())
+  fundId        String
+  asOfDate      DateTime
+  buyScore      Int
+  sellRiskScore Int
+  trendScore    Int
+  signal        FundSignal
+  riskLevel     FundRiskLevel
+  summary       String
+  rationaleJson Json
+  evidenceJson  Json
+  provider      String
+  model         String
+  modelVersion  String
+  dataCutoff    DateTime
+  createdAt     DateTime      @default(now())
+
+  fund Fund @relation(fields: [fundId], references: [id], onDelete: Cascade)
+
+  @@unique([fundId, asOfDate, modelVersion])
+  @@index([asOfDate, buyScore])
+  @@index([asOfDate, sellRiskScore])
+}
+
+model FundForecast {
+  id               String          @id @default(cuid())
+  fundId           String
+  metricSnapshotId String?
+  asOfDate         DateTime
+  horizon          ForecastHorizon
+  upProbability    Decimal         @db.Decimal(6, 5)
+  downProbability  Decimal         @db.Decimal(6, 5)
+  expectedLowPct   Decimal?        @db.Decimal(12, 6)
+  expectedHighPct  Decimal?        @db.Decimal(12, 6)
+  confidence       Decimal         @db.Decimal(6, 5)
+  signal           FundSignal
+  modelVersion     String
+  createdAt        DateTime        @default(now())
+
+  evaluation     PredictionEvaluation?
+  fund           Fund                  @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  metricSnapshot FundMetricSnapshot?   @relation(fields: [metricSnapshotId], references: [id], onDelete: SetNull)
+
+  @@unique([fundId, asOfDate, horizon, modelVersion])
+  @@index([asOfDate, horizon])
+}
+
+model PredictionEvaluation {
+  id                String     @id @default(cuid())
+  forecastId        String     @unique
+  evaluatedAt       DateTime
+  realizedReturnPct Decimal    @db.Decimal(12, 6)
+  directionCorrect  Boolean
+  brierScore        Decimal?   @db.Decimal(8, 7)
+  actualSignal      FundSignal
+  createdAt         DateTime   @default(now())
+
+  forecast FundForecast @relation(fields: [forecastId], references: [id], onDelete: Cascade)
+}
+
+model UserFundWatch {
+  id        String   @id @default(cuid())
+  userId    String
+  fundId    String
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  fund Fund @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, fundId])
+  @@index([userId, createdAt])
+}
+
+model UserFundPlan {
+  id                    String        @id @default(cuid())
+  userId                String
+  name                  String
+  monthlyAmount         Decimal       @db.Decimal(20, 2)
+  investmentCycleMonths Int
+  riskPreference        FundRiskLevel
+  active                Boolean       @default(true)
+  recommendationJson    Json?
+  nextReviewAt          DateTime?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  allocations FundPlanAllocation[]
+  user        User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, active])
+}
+
+model FundPlanAllocation {
+  id                String   @id @default(cuid())
+  planId            String
+  fundId            String
+  targetWeight      Decimal  @db.Decimal(6, 5)
+  recommendedAmount Decimal? @db.Decimal(20, 2)
+  reason            String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  fund Fund         @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  plan UserFundPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  @@unique([planId, fundId])
+  @@index([fundId])
+}
+
+model PortfolioAccount {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  currency  String   @default("CNY")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  snapshots    PortfolioSnapshot[]
+  transactions PortfolioTransaction[]
+  user         User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, name])
+}
+
+model PortfolioTransaction {
+  id        String                   @id @default(cuid())
+  userId    String
+  accountId String
+  fundId    String
+  type      PortfolioTransactionType
+  tradeDate DateTime
+  amount    Decimal                  @db.Decimal(20, 2)
+  units     Decimal?                 @db.Decimal(24, 8)
+  nav       Decimal?                 @db.Decimal(20, 8)
+  fee       Decimal                  @default(0) @db.Decimal(20, 2)
+  notes     String?
+  createdAt DateTime                 @default(now())
+  updatedAt DateTime                 @updatedAt
+
+  account PortfolioAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  fund    Fund             @relation(fields: [fundId], references: [id], onDelete: Restrict)
+  user    User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, tradeDate])
+  @@index([accountId, fundId, tradeDate])
+}
+
+model PortfolioSnapshot {
+  id            String   @id @default(cuid())
+  userId        String
+  accountId     String
+  fundId        String
+  snapshotDate  DateTime
+  units         Decimal  @db.Decimal(24, 8)
+  costAmount    Decimal  @db.Decimal(20, 2)
+  currentValue  Decimal  @db.Decimal(20, 2)
+  profitLoss    Decimal  @db.Decimal(20, 2)
+  profitLossPct Decimal  @db.Decimal(12, 6)
+  createdAt     DateTime @default(now())
+
+  account PortfolioAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  fund    Fund             @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  user    User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([accountId, fundId, snapshotDate])
+  @@index([userId, snapshotDate])
+}
+
+model DailyFundReport {
+  id                  String   @id @default(cuid())
+  userId              String
+  reportDate          DateTime
+  marketSummary       String
+  newsSummary         String
+  portfolioSummary    String
+  riskAlertsJson      Json
+  recommendationsJson Json
+  provider            String
+  model               String
+  generatedAt         DateTime @default(now())
+
+  notifications NotificationDelivery[]
+  user          User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, reportDate])
+  @@index([reportDate])
+}
+
+model NotificationPreference {
+  id                 String   @id @default(cuid())
+  userId             String   @unique
+  emailEnabled       Boolean  @default(false)
+  emailAddress       String?
+  dailyReportEnabled Boolean  @default(true)
+  minimumBuyScore    Int      @default(80)
+  minimumSellRisk    Int      @default(80)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model NotificationDelivery {
+  id           String                     @id @default(cuid())
+  userId       String
+  reportId     String?
+  channel      NotificationChannel
+  recipient    String
+  subject      String
+  status       NotificationDeliveryStatus @default(PENDING)
+  errorMessage String?
+  sentAt       DateTime?
+  createdAt    DateTime                   @default(now())
+  updatedAt    DateTime                   @updatedAt
+
+  report DailyFundReport? @relation(fields: [reportId], references: [id], onDelete: SetNull)
+  user   User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status, createdAt])
+}
+
+model DataProviderState {
+  id            String               @id @default(cuid())
+  provider      String
+  dataType      String
+  status        ProviderHealthStatus @default(UNKNOWN)
+  lastAttemptAt DateTime?
+  lastSuccessAt DateTime?
+  lastError     String?
+  recordCount   Int                  @default(0)
+  lastCursor    String?
+  metadataJson  Json?
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+
+  @@unique([provider, dataType])
+  @@index([status, lastSuccessAt])
+}
+
+model FundJobRun {
+  id             String        @id @default(cuid())
+  type           FundJobType
+  status         FundJobStatus @default(PENDING)
+  idempotencyKey String        @unique
+  scheduledFor   DateTime
+  startedAt      DateTime?
+  finishedAt     DateTime?
+  attempts       Int           @default(0)
+  errorMessage   String?
+  statsJson      Json?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([status, scheduledFor])
+  @@index([type, createdAt])
+}
+
+model FundBacktest {
+  id            String         @id @default(cuid())
+  userId        String
+  name          String
+  status        BacktestStatus @default(PENDING)
+  startDate     DateTime
+  endDate       DateTime
+  monthlyAmount Decimal        @db.Decimal(20, 2)
+  initialAmount Decimal        @default(0) @db.Decimal(20, 2)
+  strategyJson  Json
+  resultJson    Json?
+  errorMessage  String?
+  startedAt     DateTime?
+  completedAt   DateTime?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  allocations FundBacktestAllocation[]
+  user        User                     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+model FundBacktestAllocation {
+  id         String  @id @default(cuid())
+  backtestId String
+  fundId     String
+  weight     Decimal @db.Decimal(6, 5)
+
+  backtest FundBacktest @relation(fields: [backtestId], references: [id], onDelete: Cascade)
+  fund     Fund         @relation(fields: [fundId], references: [id], onDelete: Restrict)
+
+  @@unique([backtestId, fundId])
+  @@index([fundId])
 }

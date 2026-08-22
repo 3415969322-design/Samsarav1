@@ -4,6 +4,12 @@ import Link from "next/link";
 import { LanguageToggle } from "@/components/i18n/language-toggle";
 import { useLanguage } from "@/components/i18n/language-provider";
 import { Badge } from "@/components/ui/badge";
+import { SamsaraActionScene } from "@/components/ui/samsara-action-scene";
+import { SamsaraAiScene } from "@/components/ui/samsara-ai-scene";
+import { SamsaraCircle } from "@/components/ui/samsara-circle";
+import { SamsaraMemoryScene } from "@/components/ui/samsara-memory-scene";
+import { SamsaraReturnScene } from "@/components/ui/samsara-return-scene";
+import { SamsaraTraceScene } from "@/components/ui/samsara-trace-scene";
 
 const stack = [
   "Next.js App Router",
@@ -46,67 +52,54 @@ export function PublicProfile() {
 
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <section className="border-b border-line bg-panel">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8">
-          <nav className="flex items-center justify-between gap-4">
-            <div>
-              <p className="text-lg font-semibold">Samsara</p>
-              <p className="text-xs text-muted">{t("profile.subtitle")}</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <LanguageToggle className="h-10 px-3" />
-              <Link className="text-sm text-muted hover:text-foreground" href="/profile">
-                {t("profile.profile")}
-              </Link>
-              <Link
-                className="inline-flex h-10 items-center justify-center rounded-md bg-accent px-4 text-sm font-medium text-accent-foreground"
-                href="/login"
-              >
+      <section className="samsara-public-hero">
+        <div aria-hidden="true" className="samsara-public-hero-grain" />
+        <div aria-hidden="true" className="samsara-public-hero-particles" />
+
+        <nav aria-label="Public navigation" className="samsara-public-hero-nav">
+          <Link className="samsara-public-hero-brand" href="/">
+            <span>SAMSARA</span>
+            <small>THE CYCLE OF MEMORY</small>
+          </Link>
+          <div className="samsara-public-hero-nav-actions">
+            <LanguageToggle className="samsara-public-hero-language" />
+            <Link className="samsara-public-hero-profile-link" href="/profile">
+              {t("profile.profile")}
+            </Link>
+          </div>
+        </nav>
+
+        <div className="samsara-public-hero-stage">
+          <SamsaraCircle />
+          <div className="samsara-public-hero-copy">
+            <p className="samsara-public-hero-kicker">THE CYCLE OF MEMORY</p>
+            <h1>SAMSARA</h1>
+            <p className="samsara-public-hero-subtitle">Your life, in one system.</p>
+            <div className="samsara-public-hero-actions">
+              <Link className="samsara-public-hero-primary" href="/login">
                 {t("profile.enter")}
               </Link>
-            </div>
-          </nav>
-
-          <div className="grid gap-8 py-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-            <div>
-              <Badge>{t("profile.release")}</Badge>
-              <h1 className="mt-5 max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">
-                {t("profile.hero")}
-              </h1>
-              <p className="mt-5 max-w-2xl text-base leading-8 text-muted">
-                {t("profile.description")}
-              </p>
-            </div>
-
-            <div className="rounded-lg border border-line bg-background p-4">
-              <div className="rounded-md border border-line bg-panel p-4">
-                <div className="flex items-center justify-between border-b border-line pb-3">
-                  <div>
-                    <p className="font-semibold">{t("profile.today")}</p>
-                    <p className="text-xs text-muted">{t("profile.dashboardSnapshot")}</p>
-                  </div>
-                  <Badge>{t("common.private")}</Badge>
-                </div>
-                <div className="mt-4 grid gap-3">
-                  {[
-                    t("profile.snapshot1"),
-                    t("profile.snapshot2"),
-                    t("profile.snapshot3"),
-                    t("profile.snapshot4"),
-                  ].map((item) => (
-                    <div
-                      className="rounded-md border border-line bg-background px-3 py-2 text-sm"
-                      key={item}
-                    >
-                      {item}
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <Link className="samsara-public-hero-secondary" href="/register">
+                {t("register.submit")}
+              </Link>
             </div>
           </div>
         </div>
+
+        <div aria-hidden="true" className="samsara-public-hero-index">
+          <span>01</span>
+          <i />
+          <span>SAMSARA</span>
+        </div>
       </section>
+
+      <SamsaraTraceScene />
+
+      <SamsaraMemoryScene />
+
+      <SamsaraActionScene />
+
+      <SamsaraAiScene />
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div>
@@ -162,6 +155,11 @@ export function PublicProfile() {
           </div>
         </div>
       </section>
+
+      <SamsaraReturnScene
+        loginLabel={t("profile.enter")}
+        registerLabel={t("register.submit")}
+      />
     </main>
   );
 }

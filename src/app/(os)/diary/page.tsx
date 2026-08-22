@@ -326,7 +326,7 @@ export default async function DiaryPage({
             </div>
           ) : null}
 
-          <div className="space-y-2 border-t border-line pt-4">
+          <div className="samsara-content-list space-y-2 border-t border-line pt-4">
             {diaries.length === 0 ? (
               <EmptyState className="py-6" textKey="diary.empty" />
             ) : (

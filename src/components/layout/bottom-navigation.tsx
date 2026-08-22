@@ -10,7 +10,7 @@ import { useLanguage } from "@/components/i18n/language-provider";
 import { logoutAction } from "@/features/auth/actions";
 import { cn } from "@/lib/utils";
 
-const primaryHrefs = new Set(["/dashboard", "/todos", "/exam-upload", "/files"]);
+const primaryHrefs = new Set(["/dashboard", "/todos", "/exam-upload", "/python"]);
 
 export function BottomNavigation() {
   const pathname = usePathname();
@@ -44,7 +44,7 @@ export function BottomNavigation() {
       {moreOpen ? (
         <button
           aria-label={t("common.close")}
-          className="fixed inset-0 z-40 bg-black/25 backdrop-blur-[2px] lg:hidden"
+          className="samsara-navigation-scrim fixed inset-0 z-40 bg-black/25 backdrop-blur-[2px] lg:hidden"
           onClick={() => setMoreOpen(false)}
           type="button"
         />
@@ -107,7 +107,7 @@ export function BottomNavigation() {
         </section>
       ) : null}
 
-      <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-line/80 bg-panel/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 shadow-[0_-6px_18px_rgba(0,0,0,0.08)] backdrop-blur-xl lg:hidden">
+      <nav className="samsara-persistent-surface fixed inset-x-0 bottom-0 z-50 border-t border-line/80 bg-panel/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 shadow-[0_-6px_18px_rgba(0,0,0,0.08)] backdrop-blur-xl lg:hidden">
         <div className="mx-auto grid max-w-md grid-cols-5 gap-1">
         {primaryItems.map((item) => {
           const Icon = item.icon;

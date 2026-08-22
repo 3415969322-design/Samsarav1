@@ -130,7 +130,7 @@ export default async function AiPage({
               <T k="ai.startChat" />
             </p>
           ) : (
-            <div className="space-y-2">
+            <div className="samsara-content-list space-y-2">
               {conversations.map((conversation) => {
                 const active =
                   conversation.conversationId === selectedConversationId;
@@ -187,7 +187,7 @@ export default async function AiPage({
             </Badge>
           </div>
 
-          <div className="mt-4 min-h-[24rem] space-y-4">
+          <div className="samsara-content-list mt-4 min-h-[24rem] space-y-4">
             {messages.length === 0 ? (
               <div className="rounded-md border border-line bg-background p-6 text-sm text-muted">
                 <T k="ai.chat.empty" />

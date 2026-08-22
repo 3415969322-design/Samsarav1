@@ -14,6 +14,8 @@ Samsara is a long-term Personal OS and second brain with private multi-user acco
 - Files module with upload, preview, download, rename, delete, metadata, search, and tags
 - Diary module with Markdown, date/month/year browsing, mood, weather, favorite, archive, tags, search, and attachments
 - AI Workbench with AI Chat, Markdown replies, conversation history, prompt library boundary, provider boundary, and context interfaces
+- AI Fund Manager with real-data watchlists, assets, probability analysis, investment reports, plans, backtests, and optional email alerts
+- Smart Vocabulary with TXT extraction, import preview, a personal word library, spaced repetition, tests, source reading, and learning statistics
 - Settings for theme, profile, password, and reserved AI/Storage configuration
 
 ## Tech Stack
@@ -91,3 +93,5 @@ pnpm release:check
 - [Data Model](docs/data-model.md)
 - [AI Roadmap](docs/ai-roadmap.md)
 - [Changelog](docs/CHANGELOG.md)
+- [AI Fund Manager](docs/FUND_MANAGER.md)
+- [Smart Vocabulary](docs/VOCABULARY.md)

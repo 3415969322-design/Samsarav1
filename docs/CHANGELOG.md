@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-07-23 - Smart Vocabulary
+
+- Added protected vocabulary dashboard, TXT import preview, personal library, daily review, three test modes, source reading, statistics, and settings pages.
+- Added server-side UTF-8, UTF-16LE, and GB18030 decoding with text cleanup, frequency analysis, inflection merging, phrase extraction, difficulty estimates, and duplicate-file detection.
+- Added shared lexeme caching, user-isolated source/word/review/settings records, an SM-2-style scheduler, and persistent learning history across devices.
+- Added batched server-side Dictionary API enrichment with timeouts, browser speech fallback, loading states, keyboard controls, touch gestures, and responsive Mac/iPhone layouts.
+- Added migration `20260723090000_smart_vocabulary` and automated extraction/scheduling regression tests.
+
+## 2026-07-23 - AI Fund Manager (Unreleased)
+
+- Added real-data fund catalog, NAV, market environment, financial news, analysis, forecast, portfolio, plan, report, notification, and backtest models.
+- Added protected fund overview, plan, assets, analysis, report, and backtest pages.
+- Added an AKShare worker for fund, index, gold, oil, FX, LPR, and RSS ingestion with retries and provider health records.
+- Added transparent opportunity/risk scores, probability forecasts, forecast evaluation, news impact mapping, plan allocation refresh, and optional Resend email reports.
+- Added secure idempotent job APIs and deployment documentation without changing the existing authentication system.
+
 ## 2026-06-27 - Registration Simplification
 
 - Removed invite-code input and `INVITE_CODE` validation from `/register`.

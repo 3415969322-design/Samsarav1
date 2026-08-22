@@ -175,7 +175,7 @@ export default async function ExamBankPage({
       {questions.length === 0 ? (
         <EmptyState textKey="exam.emptyQuestions" />
       ) : (
-        <div className="grid gap-3 xl:grid-cols-2">
+        <div className="samsara-content-list grid gap-3 xl:grid-cols-2">
           {questions.map((question) => {
             const normalizedQuestion = normalizeStoredQuestion(question);
             const answer = normalizedQuestion.answer;

@@ -102,7 +102,7 @@ export default async function DocumentsPage({
             </Button>
           </form>
 
-          <div className="space-y-2">
+          <div className="samsara-content-list space-y-2">
             {documents.length === 0 ? (
               <EmptyState className="py-6" textKey="documents.empty" />
             ) : (

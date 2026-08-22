@@ -43,6 +43,7 @@ yarn-error.log*
 /storage/local/*
 !/storage/local/.gitkeep
 /uploads/
+/public/python-runtime/
 
 # vercel
 .vercel
