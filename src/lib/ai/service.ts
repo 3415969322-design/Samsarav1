@@ -56,7 +56,7 @@ export class AIService {
   }
 
   private buildSystemPrompt(context: AIContextItem[]) {
-    const prompt = getPrompt("chat").systemPrompt;
+    const prompt = getPrompt("studyAssistant").systemPrompt;
 
     if (context.length === 0) {
       return prompt;

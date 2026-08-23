@@ -6,7 +6,7 @@ import { TranslatedInput } from "@/components/i18n/translated-controls";
 import { loginAction } from "@/features/auth/actions";
 import { getSessionFromCookies } from "@/lib/auth/server";
 import { AuthShell } from "@/components/layout/auth-shell";
-import { Button } from "@/components/ui/button";
+import { AuthSubmitButton } from "@/components/ui/auth-submit-button";
 
 export default async function LoginPage({
   searchParams,
@@ -25,59 +25,61 @@ export default async function LoginPage({
 
   return (
     <AuthShell>
-      <div className="mb-4 flex justify-end">
+      <div className="mb-7 flex items-center justify-between gap-4">
+        <p className="text-[0.8125rem] font-medium tracking-[0.08em] text-muted">
+          THE CYCLE OF MEMORY
+        </p>
         <LanguageToggle className="min-h-11 px-3" />
       </div>
-      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted">
-        Samsara
-      </p>
-      <h1 className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+      <h1 className="text-[2rem] font-semibold leading-tight tracking-[-0.025em] text-foreground sm:text-[2.5rem]">
         <T k="login.title" />
       </h1>
-      <p className="mt-3 text-sm leading-6 text-muted">
+      <p className="mt-3 text-base leading-7 text-muted">
         <T k="login.description" />
       </p>
-      <form action={loginAction} className="samsara-motion-stagger mt-6 space-y-4">
+      <form action={loginAction} className="samsara-motion-stagger mt-8 space-y-5">
         <input name="next" type="hidden" value={params?.next ?? "/dashboard"} />
-        <label className="block text-sm font-medium" htmlFor="email">
-          <T k="login.email" />
-        </label>
-        <TranslatedInput
-          autoComplete="email"
-          className="min-h-11 w-full rounded-lg border border-line/90 bg-background/78 px-3 text-base outline-none ring-accent/20 transition-colors duration-150 focus:border-accent/60 focus:ring-4 sm:text-sm"
-          id="email"
-          name="email"
-          placeholderKey="login.email"
-          required
-          type="email"
-        />
-        <label className="block text-sm font-medium" htmlFor="password">
-          <T k="login.password" />
-        </label>
-        <input
-          autoComplete="current-password"
-          className="min-h-11 w-full rounded-lg border border-line/90 bg-background/78 px-3 text-base outline-none ring-accent/20 transition-colors duration-150 focus:border-accent/60 focus:ring-4 sm:text-sm"
-          id="password"
-          name="password"
-          required
-          type="password"
-        />
+        <div className="space-y-2">
+          <label className="block text-[0.9375rem] font-medium" htmlFor="email">
+            <T k="login.email" />
+          </label>
+          <TranslatedInput
+            autoComplete="email"
+            className="samsara-auth-input"
+            id="email"
+            name="email"
+            placeholderKey="login.email"
+            required
+            type="email"
+          />
+        </div>
+        <div className="space-y-2">
+          <label className="block text-[0.9375rem] font-medium" htmlFor="password">
+            <T k="login.password" />
+          </label>
+          <input
+            autoComplete="current-password"
+            className="samsara-auth-input"
+            id="password"
+            name="password"
+            required
+            type="password"
+          />
+        </div>
         {hasError ? (
-          <p className="text-sm text-danger">
+          <p aria-live="polite" className="text-sm leading-6 text-danger" role="alert">
             <T k="login.invalid" />
           </p>
         ) : null}
         {hasDatabaseError ? (
-          <p className="text-sm text-danger">
+          <p aria-live="polite" className="text-sm leading-6 text-danger" role="alert">
             <T k="login.databaseError" />
           </p>
         ) : null}
-        <Button className="w-full" type="submit" variant="primary">
-          <T k="login.submit" />
-        </Button>
+        <AuthSubmitButton labelKey="login.submit" pendingLabelKey="login.submitting" />
       </form>
       <Link
-        className="mt-4 block text-center text-sm text-muted underline transition-colors duration-200 hover:text-foreground"
+        className="mt-5 block min-h-11 text-center text-[0.9375rem] leading-[2.75rem] text-muted transition-colors duration-200 hover:text-foreground"
         href="/register"
       >
         <T k="login.registerLink" />

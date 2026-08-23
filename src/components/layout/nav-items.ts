@@ -1,5 +1,4 @@
 import {
-  Bot,
   BookMarked,
   CalendarDays,
   CheckSquare,
@@ -11,7 +10,6 @@ import {
   Settings,
   Tags,
   Text,
-  TrendingUp,
 } from "lucide-react";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 
@@ -29,8 +27,6 @@ export const navItems = [
   { href: "/search", icon: Search, labelKey: "nav.search" },
   { href: "/files", icon: FolderOpen, labelKey: "nav.files" },
   { href: "/diary", icon: CalendarDays, labelKey: "nav.diary" },
-  { href: "/ai", icon: Bot, labelKey: "nav.ai" },
-  { href: "/fund", icon: TrendingUp, labelKey: "nav.funds" },
   { href: "/vocabulary", icon: BookMarked, labelKey: "nav.vocabulary" },
   { href: "/python", icon: Code2, labelKey: "nav.python" },
   { href: "/exam-upload", icon: GraduationCap, labelKey: "nav.exam" },

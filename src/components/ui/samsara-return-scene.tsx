@@ -11,7 +11,7 @@ const echoes = [
   { className: "trace", index: "01", label: "TRACE" },
   { className: "memory", index: "02", label: "MEMORY" },
   { className: "action", index: "03", label: "ACTION" },
-  { className: "intelligence", index: "04", label: "INTELLIGENCE" },
+  { className: "knowledge", index: "04", label: "KNOWLEDGE" },
 ];
 
 export function SamsaraReturnScene({
@@ -25,13 +25,13 @@ export function SamsaraReturnScene({
 
         <div className="samsara-public-return-frame">
           <p className="samsara-public-return-index">
-            <span>06</span>
+            <span>05</span>
             <i />
             <span>THE CYCLE CONTINUES</span>
           </p>
 
           <div
-            aria-label="Trace, memory, action, and intelligence returning to the Samsara Circle"
+            aria-label="Trace, memory, action, and knowledge returning to the Samsara Circle"
             className="samsara-public-return-field"
             role="img"
           >

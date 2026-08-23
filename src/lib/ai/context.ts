@@ -25,7 +25,6 @@ export const aiContextProviders: Record<AIContextSource, AIContextProvider> = {
   diary: new EmptyContextProvider("diary"),
   document: new EmptyContextProvider("document"),
   file: new EmptyContextProvider("file"),
-  fund: new EmptyContextProvider("fund"),
   system: new EmptyContextProvider("system"),
   todo: new EmptyContextProvider("todo"),
 };

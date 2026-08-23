@@ -11,20 +11,19 @@ export class LocalAIProvider implements AIProvider {
     const message = latestUserMessage(request)?.content.trim() ?? "";
     const contextCount = request.context?.length ?? 0;
     const content = [
-      "### Local AI Response",
+      "### External model not configured",
       "",
       message
         ? `I received your message:\n\n> ${message}`
         : "I did not receive a user message.",
       "",
-      "This local provider keeps Samsara usable before a model API key is configured.",
+      "The calling study feature should use its deterministic source-based fallback.",
       "",
-      "- Conversation history is persisted in `AIHistory`.",
       "- Provider calls stay behind `lib/ai`.",
       `- Context slots available in this request: ${contextCount}.`,
       "",
       "```ts",
-      "type NextStep = \"configure-provider\" | \"continue-chat\";",
+      "type NextStep = \"configure-provider\" | \"use-source-fallback\";",
       "```",
     ].join("\n");
 

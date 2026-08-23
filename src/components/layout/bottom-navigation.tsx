@@ -79,7 +79,7 @@ export function BottomNavigation() {
                 <Link
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex min-h-16 flex-col items-center justify-center gap-1.5 rounded-lg px-2 text-xs font-medium text-muted active:scale-95 active:bg-background",
+                    "flex min-h-16 flex-col items-center justify-center gap-1.5 rounded-lg px-2 text-[0.8125rem] font-medium text-muted active:scale-95 active:bg-background",
                     active && "bg-accent/12 text-accent ring-1 ring-accent/20",
                   )}
                   href={item.href}
@@ -107,7 +107,7 @@ export function BottomNavigation() {
         </section>
       ) : null}
 
-      <nav className="samsara-persistent-surface fixed inset-x-0 bottom-0 z-50 border-t border-line/80 bg-panel/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 shadow-[0_-6px_18px_rgba(0,0,0,0.08)] backdrop-blur-xl lg:hidden">
+      <nav className="samsara-mobile-nav fixed inset-x-0 bottom-0 z-50 border-t border-line bg-panel/94 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur-xl lg:hidden">
         <div className="mx-auto grid max-w-md grid-cols-5 gap-1">
         {primaryItems.map((item) => {
           const Icon = item.icon;
@@ -117,7 +117,7 @@ export function BottomNavigation() {
             <Link
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 text-[11px] font-medium text-muted transition-colors duration-150 active:scale-95 active:bg-background",
+                "flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 text-[0.8125rem] font-medium text-muted transition-colors duration-150 active:scale-95 active:bg-background",
                 active && "bg-accent/12 text-accent ring-1 ring-accent/20",
               )}
               href={item.href}
@@ -132,7 +132,7 @@ export function BottomNavigation() {
             aria-controls="mobile-more-navigation"
             aria-expanded={moreOpen}
             className={cn(
-              "flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 text-[11px] font-medium text-muted transition-colors duration-150 active:scale-95 active:bg-background",
+              "flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 text-[0.8125rem] font-medium text-muted transition-colors duration-150 active:scale-95 active:bg-background",
               (moreActive || moreOpen) && "bg-accent/12 text-accent ring-1 ring-accent/20",
             )}
             onClick={() => setMoreOpen((open) => !open)}

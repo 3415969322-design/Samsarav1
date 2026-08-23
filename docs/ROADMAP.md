@@ -11,7 +11,7 @@
 - Search
 - Files
 - Diary
-- AI Workbench
+- AI-assisted exam question generation
 - Settings
 - Local storage provider
 - Local AI fallback provider

@@ -1,6 +1,0 @@
-akshare==1.18.40
-feedparser==6.0.12
-httpx==0.28.1
-pandas==2.3.3
-psycopg[binary]==3.3.2
-tenacity==9.1.2

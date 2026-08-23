@@ -14,7 +14,7 @@ Samsara is not a personal homepage. The public profile is secondary. The core pr
 - Store and attach files through Files
 - Record life, learning, and reflection in Diary
 - Search across durable personal data
-- Use AI Workbench through one centralized AI layer
+- Generate study questions through the centralized AI provider boundary when configured
 - Configure owner settings from Settings
 
 ## Design Principles

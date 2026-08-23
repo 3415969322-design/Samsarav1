@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  Bot,
   CalendarDays,
   CheckSquare,
   FilePlus2,
@@ -87,7 +86,6 @@ const moduleCards = [
   { href: "/documents", icon: Text, textKey: "dashboard.module.documents", titleKey: "nav.documents" },
   { href: "/diary", icon: CalendarDays, textKey: "dashboard.module.diary", titleKey: "nav.diary" },
   { href: "/files", icon: FolderOpen, textKey: "dashboard.module.files", titleKey: "nav.files" },
-  { href: "/ai", icon: Bot, textKey: "dashboard.module.ai", titleKey: "nav.ai" },
   { href: "/settings", icon: Settings, textKey: "dashboard.module.settings", titleKey: "nav.settings" },
 ] as const satisfies readonly {
   href: string;

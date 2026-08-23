@@ -4,7 +4,7 @@ import { LanguageToggle } from "@/components/i18n/language-toggle";
 import { T } from "@/components/i18n/text";
 import { TranslatedInput } from "@/components/i18n/translated-controls";
 import { AuthShell } from "@/components/layout/auth-shell";
-import { Button } from "@/components/ui/button";
+import { AuthSubmitButton } from "@/components/ui/auth-submit-button";
 import { registerAction } from "@/features/auth/actions";
 import { getSessionFromCookies } from "@/lib/auth/server";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
@@ -32,86 +32,54 @@ export default async function RegisterPage({
 
   return (
     <AuthShell>
-      <div className="mb-4 flex justify-end">
+      <div className="mb-7 flex items-center justify-between gap-4">
+        <p className="text-[0.8125rem] font-medium tracking-[0.08em] text-muted">
+          THE CYCLE OF MEMORY
+        </p>
         <LanguageToggle className="min-h-11 px-3" />
       </div>
-      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted">
-        Samsara
-      </p>
-      <h1 className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+      <h1 className="text-[2rem] font-semibold leading-tight tracking-[-0.025em] text-foreground sm:text-[2.5rem]">
         <T k="register.title" />
       </h1>
-      <p className="mt-3 text-sm leading-6 text-muted">
+      <p className="mt-3 text-base leading-7 text-muted">
         <T k="register.description" />
       </p>
 
-      <form action={registerAction} className="samsara-motion-stagger mt-6 space-y-4">
-        <label className="block text-sm font-medium" htmlFor="email">
-          <T k="register.email" />
-        </label>
-        <TranslatedInput
-          autoComplete="email"
-          className="min-h-11 w-full rounded-lg border border-line/90 bg-background/78 px-3 text-base outline-none ring-accent/20 transition-colors duration-150 focus:border-accent/60 focus:ring-4 sm:text-sm"
-          id="email"
-          name="email"
-          placeholderKey="register.email"
-          required
-          type="email"
-        />
-
-        <label className="block text-sm font-medium" htmlFor="displayName">
-          <T k="register.displayName" />
-        </label>
-        <TranslatedInput
-          autoComplete="name"
-          className="min-h-11 w-full rounded-lg border border-line/90 bg-background/78 px-3 text-base outline-none ring-accent/20 transition-colors duration-150 focus:border-accent/60 focus:ring-4 sm:text-sm"
-          id="displayName"
-          name="displayName"
-          placeholderKey="register.displayName"
-          required
-        />
-
-        <label className="block text-sm font-medium" htmlFor="password">
-          <T k="register.password" />
-        </label>
-        <TranslatedInput
-          autoComplete="new-password"
-          className="min-h-11 w-full rounded-lg border border-line/90 bg-background/78 px-3 text-base outline-none ring-accent/20 transition-colors duration-150 focus:border-accent/60 focus:ring-4 sm:text-sm"
-          id="password"
-          minLength={8}
-          name="password"
-          placeholderKey="register.password"
-          required
-          type="password"
-        />
-
-        <label className="block text-sm font-medium" htmlFor="confirmPassword">
-          <T k="register.confirmPassword" />
-        </label>
-        <TranslatedInput
-          autoComplete="new-password"
-          className="min-h-11 w-full rounded-lg border border-line/90 bg-background/78 px-3 text-base outline-none ring-accent/20 transition-colors duration-150 focus:border-accent/60 focus:ring-4 sm:text-sm"
-          id="confirmPassword"
-          minLength={8}
-          name="confirmPassword"
-          placeholderKey="register.confirmPassword"
-          required
-          type="password"
-        />
+      <form action={registerAction} className="samsara-motion-stagger mt-8 space-y-5">
+        {([
+          ["email", "register.email", "email", "email"],
+          ["displayName", "register.displayName", "name", "text"],
+          ["password", "register.password", "new-password", "password"],
+          ["confirmPassword", "register.confirmPassword", "new-password", "password"],
+        ] as const).map(([name, labelKey, autoComplete, type]) => (
+          <div className="space-y-2" key={name}>
+            <label className="block text-[0.9375rem] font-medium" htmlFor={name}>
+              <T k={labelKey} />
+            </label>
+            <TranslatedInput
+              autoComplete={autoComplete}
+              className="samsara-auth-input"
+              id={name}
+              minLength={type === "password" ? 8 : undefined}
+              name={name}
+              placeholderKey={labelKey}
+              required
+              type={type}
+            />
+          </div>
+        ))}
 
         {errorKey ? (
-          <p className="text-sm text-danger">
+          <p aria-live="polite" className="text-sm leading-6 text-danger" role="alert">
             <T k={errorKey} />
           </p>
         ) : null}
 
-        <Button className="w-full" type="submit" variant="primary">
-          <T k="register.submit" />
-        </Button>
+        <AuthSubmitButton labelKey="register.submit" pendingLabelKey="register.submitting" />
       </form>
 
       <Link
-        className="mt-4 block text-center text-sm text-muted underline transition-colors duration-200 hover:text-foreground"
+        className="mt-5 block min-h-11 text-center text-[0.9375rem] leading-[2.75rem] text-muted transition-colors duration-200 hover:text-foreground"
         href="/login"
       >
         <T k="register.loginLink" />

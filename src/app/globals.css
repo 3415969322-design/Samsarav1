@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f3f1ea;
-  --foreground: #161613;
-  --muted: #706c61;
-  --panel: #fffdf7;
-  --line: #d9d3c8;
-  --accent: #2f684b;
+  --background: #f3f5f7;
+  --foreground: #11161c;
+  --muted: #5f6b78;
+  --panel: #fbfcfd;
+  --line: #d4dbe2;
+  --accent: #416e95;
   --accent-foreground: #ffffff;
   --danger: #dc2626;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --background: #0e0e0c;
-  --foreground: #f4f1ea;
-  --muted: #aaa497;
-  --panel: #171713;
-  --line: #302e28;
-  --accent: #9fc6a9;
-  --accent-foreground: #0b120e;
+  --background: #080b0f;
+  --foreground: #eef3f7;
+  --muted: #9daab7;
+  --panel: #10151b;
+  --line: #27313b;
+  --accent: #9abbd8;
+  --accent-foreground: #071018;
   --danger: #f87171;
   color-scheme: dark;
 }
@@ -47,8 +47,8 @@ html {
 
 body {
   background:
-    radial-gradient(circle at 16% 0%, rgb(47 104 75 / 8%), transparent 30rem),
-    linear-gradient(145deg, var(--background), color-mix(in srgb, var(--background) 86%, #111 14%));
+    radial-gradient(circle at 16% 0%, rgb(93 131 165 / 9%), transparent 32rem),
+    linear-gradient(145deg, var(--background), color-mix(in srgb, var(--background) 92%, #0a1016 8%));
   color: var(--foreground);
   font-family: var(--font-geist-sans), "Segoe UI", "Microsoft YaHei", Arial, Helvetica, sans-serif;
   margin: 0;
@@ -105,233 +105,12 @@ button {
   z-index: 0;
 }
 
-.samsara-background {
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  position: fixed;
-  z-index: 0;
-}
-
-.samsara-background::before,
-.samsara-background::after {
-  content: "";
-  filter: blur(54px);
-  opacity: 0.15;
-  position: absolute;
-  transform: translate3d(0, 0, 0);
-  will-change: transform;
-}
-
-.samsara-background::before {
-  animation: samsara-gradient-drift 28s ease-in-out infinite alternate;
-  background:
-    radial-gradient(circle at 20% 20%, rgb(47 104 75 / 20%), transparent 32%),
-    radial-gradient(circle at 80% 10%, rgb(148 142 130 / 18%), transparent 30%),
-    radial-gradient(circle at 54% 88%, rgb(36 63 45 / 12%), transparent 34%);
-  height: 70vh;
-  left: -18vw;
-  top: -20vh;
-  width: 92vw;
-}
-
-.samsara-background::after {
-  animation: samsara-float 34s ease-in-out infinite alternate;
-  background:
-    radial-gradient(circle at 28% 24%, rgb(245 241 232 / 18%), transparent 34%),
-    radial-gradient(circle at 78% 76%, rgb(47 104 75 / 13%), transparent 36%);
-  bottom: -24vh;
-  height: 64vh;
-  right: -18vw;
-  width: 78vw;
-}
-
-[data-theme="dark"] .samsara-background::before {
-  opacity: 0.18;
-  background:
-    radial-gradient(circle at 18% 20%, rgb(74 109 82 / 22%), transparent 32%),
-    radial-gradient(circle at 82% 18%, rgb(205 200 188 / 10%), transparent 30%),
-    radial-gradient(circle at 50% 88%, rgb(32 48 38 / 20%), transparent 34%);
-}
-
-[data-theme="dark"] .samsara-background::after {
-  opacity: 0.12;
-  background:
-    radial-gradient(circle at 20% 28%, rgb(244 241 234 / 9%), transparent 30%),
-    radial-gradient(circle at 80% 72%, rgb(75 108 82 / 18%), transparent 34%);
-}
-
-.samsara-background-auth::before {
-  opacity: 0.16;
-}
-
-.samsara-background-auth::after {
-  opacity: 0.12;
-}
-
 .samsara-page-enter {
   animation: samsara-page-enter 240ms ease-in-out both;
 }
 
 .samsara-route-transition {
   animation: samsara-route-enter 260ms ease-in-out both;
-}
-
-.samsara-auth-shell::before {
-  background:
-    radial-gradient(circle at 50% 12%, rgb(255 255 255 / 26%), transparent 26rem),
-    linear-gradient(135deg, rgb(255 255 255 / 9%) 0 1px, transparent 1px 18px),
-    linear-gradient(45deg, rgb(31 31 27 / 6%) 0 1px, transparent 1px 24px);
-  content: "";
-  inset: 0;
-  opacity: 0.34;
-  pointer-events: none;
-  position: absolute;
-  z-index: 0;
-}
-
-[data-theme="dark"] .samsara-auth-shell::before {
-  background:
-    radial-gradient(circle at 50% 10%, rgb(244 241 234 / 8%), transparent 26rem),
-    linear-gradient(135deg, rgb(244 241 234 / 5%) 0 1px, transparent 1px 18px),
-    linear-gradient(45deg, rgb(0 0 0 / 24%) 0 1px, transparent 1px 24px);
-  opacity: 0.46;
-}
-
-.samsara-auth-card {
-  box-shadow:
-    0 28px 90px rgb(0 0 0 / 16%),
-    0 0 0 1px rgb(255 255 255 / 26%) inset,
-    inset 0 1px 0 rgb(255 255 255 / 36%);
-}
-
-.samsara-auth-card::before {
-  background: linear-gradient(90deg, transparent, rgb(159 198 169 / 52%), rgb(223 220 211 / 42%), transparent);
-  content: "";
-  height: 1px;
-  inset-inline: 18px;
-  opacity: 0.62;
-  position: absolute;
-  top: 0;
-}
-
-.samsara-auth-brand-stage {
-  isolation: isolate;
-}
-
-.samsara-lace-anchor {
-  contain: layout paint style;
-  overflow: hidden;
-  pointer-events: none;
-  user-select: none;
-}
-
-.samsara-lace-anchor-auth {
-  height: min(31vw, 28rem);
-  max-height: 72%;
-  position: relative;
-  width: min(58vw, 52rem);
-}
-
-.samsara-lace-anchor-topbar {
-  border-radius: 0.375rem;
-  flex: 0 0 270px;
-  height: 55px;
-  width: 270px;
-}
-
-.samsara-lace-anchor-mobile-topbar {
-  border-radius: 0.25rem;
-  flex: 0 0 86px;
-  height: 36px;
-  width: 86px;
-}
-
-.samsara-lace-anchor-mobile-auth {
-  height: 5rem;
-  width: min(13rem, 64vw);
-}
-
-.samsara-lace-anchor-image {
-  display: block;
-  height: 100%;
-  object-fit: contain;
-  width: 100%;
-}
-
-[data-theme="dark"] .samsara-auth-card {
-  box-shadow:
-    0 28px 90px rgb(0 0 0 / 42%),
-    0 0 0 1px rgb(255 255 255 / 8%) inset,
-    inset 0 1px 0 rgb(255 255 255 / 9%);
-}
-
-.gothic-medallion-anchor {
-  contain: layout paint style;
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
-}
-
-.gothic-medallion-anchor-auth {
-  height: min(86vw, 680px);
-  opacity: 0.24;
-  position: absolute;
-  right: max(-18rem, -20vw);
-  top: 50%;
-  transform: translateY(-50%);
-  width: min(86vw, 680px);
-}
-
-.gothic-medallion-anchor-app {
-  bottom: -16rem;
-  height: min(62vw, 720px);
-  opacity: 0.12;
-  position: fixed;
-  right: max(-20rem, -12vw);
-  width: min(62vw, 720px);
-}
-
-.gothic-medallion-image {
-  animation: gothic-medallion-spin 112s linear infinite;
-  filter:
-    drop-shadow(0 34px 80px rgb(0 0 0 / 32%))
-    saturate(0.92)
-    contrast(1.04);
-  will-change: transform;
-}
-
-[data-theme="dark"] .gothic-medallion-anchor-app {
-  opacity: 0.16;
-}
-
-[data-theme="dark"] .gothic-medallion-anchor-auth {
-  opacity: 0.3;
-}
-
-.gothic-auth-vine {
-  background:
-    radial-gradient(circle at 34% 18%, rgb(47 104 75 / 28%), transparent 12rem),
-    linear-gradient(120deg, transparent 12%, rgb(47 104 75 / 11%) 36%, transparent 56%);
-  filter: blur(18px);
-  height: 44vh;
-  opacity: 0.32;
-  pointer-events: none;
-  position: absolute;
-  width: 34vw;
-  z-index: 0;
-}
-
-.gothic-auth-vine-left {
-  animation: gothic-vine-drift 22s ease-in-out infinite alternate;
-  bottom: -8vh;
-  left: -10vw;
-}
-
-.gothic-auth-vine-right {
-  animation: gothic-vine-drift 26s ease-in-out infinite alternate-reverse;
-  right: -12vw;
-  top: -8vh;
 }
 
 .samsara-motion-stagger > * {
@@ -373,8 +152,8 @@ button {
 
 .python-lab-header::after {
   background-image:
-    linear-gradient(rgb(47 104 75 / 8%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(47 104 75 / 8%) 1px, transparent 1px);
+    linear-gradient(rgb(65 110 149 / 8%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(65 110 149 / 8%) 1px, transparent 1px);
   background-size: 24px 24px;
   content: "";
   inset: 0 0 0 auto;
@@ -387,7 +166,7 @@ button {
 }
 
 .python-system-grid {
-  background-image: linear-gradient(90deg, transparent 49%, rgb(47 104 75 / 5%) 50%, transparent 51%);
+  background-image: linear-gradient(90deg, transparent 49%, rgb(65 110 149 / 5%) 50%, transparent 51%);
   background-size: 28px 100%;
 }
 
@@ -460,46 +239,6 @@ button {
   }
 }
 
-@keyframes samsara-gradient-drift {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  to {
-    transform: translate3d(8vw, 5vh, 0) scale(1.08);
-  }
-}
-
-@keyframes samsara-float {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  to {
-    transform: translate3d(-7vw, -6vh, 0) scale(1.06);
-  }
-}
-
-@keyframes gothic-medallion-spin {
-  from {
-    transform: rotate(0deg) scale(1);
-  }
-
-  to {
-    transform: rotate(360deg) scale(1);
-  }
-}
-
-@keyframes gothic-vine-drift {
-  from {
-    transform: translate3d(0, 0, 0) rotate(-2deg);
-  }
-
-  to {
-    transform: translate3d(4vw, -2vh, 0) rotate(2deg);
-  }
-}
-
 @keyframes samsara-shimmer {
   from {
     background-position: 180% 0, 0 0;
@@ -522,45 +261,8 @@ button {
 }
 
 @media (max-width: 767px) {
-  .samsara-background::before {
-    filter: blur(40px);
-    opacity: 0.1;
-  }
-
-  .samsara-background::after {
-    display: none;
-  }
-
-  .samsara-auth-shell {
-    align-items: flex-start;
-    padding-top: max(1.25rem, env(safe-area-inset-top));
-  }
-
-  .gothic-medallion-anchor-auth {
-    height: 110vw;
-    opacity: 0.055;
-    right: -68vw;
-    top: 18vh;
-    width: 110vw;
-  }
-
-  .gothic-medallion-anchor-app {
-    bottom: 3rem;
-    height: 118vw;
-    opacity: 0.07;
-    right: -66vw;
-    width: 118vw;
-  }
-
-  .gothic-auth-vine {
-    filter: blur(22px);
-    opacity: 0.18;
-    width: 60vw;
-  }
-
-  .samsara-auth-brand-stage,
-  .samsara-lace-anchor-auth {
-    display: none;
+  .samsara-route-transition {
+    animation-duration: 180ms;
   }
 }
 
@@ -572,25 +274,6 @@ button {
 
 [data-platform="windows"] .samsara-shortcut-windows {
   display: inline;
-}
-
-[data-platform="windows"] .samsara-background::before,
-[data-platform="windows"] .samsara-background::after {
-  animation: none;
-  filter: blur(28px);
-  transform: none;
-  will-change: auto;
-}
-
-[data-platform="windows"] .gothic-auth-vine {
-  animation: none;
-  filter: blur(12px);
-}
-
-[data-platform="windows"] .gothic-medallion-image {
-  animation-duration: 168s;
-  filter: contrast(1.03) saturate(0.94);
-  will-change: auto;
 }
 
 [data-platform="windows"] .samsara-persistent-surface,
@@ -615,13 +298,6 @@ button {
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .samsara-background::before,
-  .samsara-background::after,
-  .gothic-auth-vine {
-    animation: none;
-    filter: none;
-  }
-
   .samsara-persistent-surface,
   .samsara-navigation-scrim,
   .samsara-auth-card {
@@ -631,9 +307,9 @@ button {
 }
 
 @media (forced-colors: active) {
-  .samsara-background,
-  .gothic-medallion-anchor,
-  .gothic-auth-vine {
+  .samsara-app-background,
+  .samsara-app-ambient-anchor,
+  .samsara-auth-atmosphere {
     display: none;
   }
 
@@ -643,10 +319,6 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .samsara-background::before,
-  .samsara-background::after,
-  .gothic-auth-vine,
-  .gothic-medallion-image,
   .samsara-motion-stagger > *,
   .samsara-route-transition,
   .samsara-page-enter,
@@ -662,6 +334,448 @@ button {
   .samsara-route-transition {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Unified Samsara identity: one circle system across public, auth and app UI. */
+.samsara-anchor {
+  --samsara-anchor-opacity: 1;
+  --samsara-anchor-size: 3rem;
+  color: currentColor;
+  display: inline-flex;
+  height: var(--samsara-anchor-size);
+  opacity: var(--samsara-anchor-opacity);
+  pointer-events: none;
+  width: var(--samsara-anchor-size);
+}
+
+.samsara-anchor svg {
+  display: block;
+  height: 100%;
+  overflow: visible;
+  width: 100%;
+}
+
+.samsara-anchor circle,
+.samsara-anchor path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.samsara-anchor .samsara-anchor-node,
+.samsara-anchor .samsara-anchor-core {
+  fill: currentColor;
+  stroke: none;
+}
+
+.samsara-anchor-core-ring {
+  opacity: 0.34;
+}
+
+.samsara-anchor-orbit-outer {
+  animation: samsara-anchor-orbit 96s linear infinite;
+  opacity: 0.72;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.samsara-anchor-orbit-inner {
+  opacity: 0.44;
+}
+
+.samsara-anchor-auth {
+  --samsara-anchor-size: clamp(18rem, 34vw, 34rem);
+  color: #cad7e3;
+  filter: drop-shadow(0 0 2.25rem rgb(118 158 194 / 13%));
+}
+
+.samsara-anchor-sidebar {
+  --samsara-anchor-size: 2.75rem;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.samsara-anchor-mobile {
+  --samsara-anchor-size: 2.5rem;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.samsara-anchor-page {
+  --samsara-anchor-size: 3.25rem;
+  color: var(--accent);
+}
+
+.samsara-anchor-ambient {
+  --samsara-anchor-size: min(34rem, 52vw);
+  color: var(--accent);
+}
+
+@keyframes samsara-anchor-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Authentication keeps the real forms and actions inside the public visual world. */
+.samsara-auth-shell {
+  --background: #05070a;
+  --foreground: #f1f5f8;
+  --muted: #a2aeba;
+  --panel: #0c1117;
+  --line: #29333d;
+  --accent: #a9c6df;
+  --accent-foreground: #071018;
+  align-items: center;
+  background:
+    radial-gradient(circle at 32% 46%, rgb(95 137 174 / 12%), transparent 28rem),
+    #05070a;
+  color: var(--foreground);
+  display: flex;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: max(5rem, env(safe-area-inset-top)) 1rem max(2rem, env(safe-area-inset-bottom));
+  position: relative;
+}
+
+.samsara-auth-shell::before {
+  background: radial-gradient(circle, rgb(224 234 243 / 26%) 0 0.045rem, transparent 0.055rem);
+  background-size: 0.42rem 0.42rem;
+  content: "";
+  inset: 0;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+  opacity: 0.04;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
+.samsara-auth-atmosphere {
+  background:
+    linear-gradient(90deg, transparent 49.9%, rgb(195 214 231 / 8%) 50%, transparent 50.1%),
+    radial-gradient(circle at center, rgb(120 161 196 / 9%), transparent 42%);
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.samsara-auth-home {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  left: max(1rem, env(safe-area-inset-left));
+  min-height: 2.75rem;
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  z-index: 3;
+}
+
+.samsara-auth-home > span:last-child {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.samsara-auth-home strong {
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+}
+
+.samsara-auth-home small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.samsara-auth-layout {
+  display: grid;
+  gap: clamp(2rem, 5vw, 7rem);
+  margin: auto;
+  max-width: 88rem;
+  position: relative;
+  width: 100%;
+  z-index: 2;
+}
+
+.samsara-auth-brand-stage {
+  align-items: center;
+  display: none;
+  justify-content: center;
+  min-height: 38rem;
+  position: relative;
+}
+
+.samsara-auth-brand-copy {
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(30rem, 82%);
+}
+
+.samsara-auth-brand-copy p {
+  color: #b8c9d8;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  margin: 0 0 1.5rem;
+}
+
+.samsara-auth-brand-copy h2 {
+  font-size: clamp(3rem, 5vw, 5.25rem);
+  font-weight: 470;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.samsara-auth-brand-copy span {
+  color: var(--muted);
+  display: block;
+  font-size: 1rem;
+  margin-top: 2rem;
+}
+
+.samsara-auth-card {
+  background: rgb(12 17 23 / 86%);
+  border: 1px solid rgb(194 213 229 / 16%);
+  border-radius: 0.875rem;
+  box-shadow: 0 8px 8px rgb(0 0 0 / 18%);
+  justify-self: center;
+  max-width: 30rem;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  position: relative;
+  width: 100%;
+}
+
+.samsara-auth-card::before {
+  background: linear-gradient(90deg, transparent, rgb(183 207 228 / 60%), transparent);
+  content: "";
+  height: 1px;
+  inset-inline: 1.5rem;
+  opacity: 0.55;
+  position: absolute;
+  top: 0;
+}
+
+.samsara-auth-input {
+  background: rgb(4 7 10 / 64%);
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  color: var(--foreground);
+  min-height: 3rem;
+  outline: none;
+  padding: 0 0.875rem;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+  width: 100%;
+}
+
+.samsara-auth-input::placeholder {
+  color: #8593a0;
+  opacity: 1;
+}
+
+.samsara-auth-input:focus-visible {
+  background: rgb(7 11 15 / 92%);
+  border-color: #8eb3d3;
+  box-shadow: 0 0 0 3px rgb(142 179 211 / 16%);
+  outline: none;
+}
+
+.samsara-auth-submit {
+  align-items: center;
+  background: #e8f0f6;
+  border: 1px solid #e8f0f6;
+  border-radius: 0.625rem;
+  color: #09121a;
+  display: inline-flex;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  gap: 0.625rem;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 1rem;
+  transition: background-color 160ms ease, transform 150ms ease;
+  width: 100%;
+}
+
+.samsara-auth-submit:hover:not(:disabled) {
+  background: #ffffff;
+}
+
+.samsara-auth-submit:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.samsara-auth-submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.samsara-auth-submit-indicator {
+  background: currentColor;
+  border-radius: 50%;
+  height: 0.35rem;
+  opacity: 0.45;
+  width: 0.35rem;
+}
+
+@media (min-width: 1024px) {
+  .samsara-auth-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(25rem, 30rem);
+  }
+
+  .samsara-auth-brand-stage {
+    display: flex;
+  }
+
+  .samsara-auth-card {
+    align-self: center;
+    justify-self: end;
+  }
+}
+
+/* The workspace keeps information density while carrying the same circle motif. */
+.samsara-app-shell {
+  background: var(--background);
+  font-size: 1rem;
+}
+
+.samsara-app-shell::before {
+  background:
+    linear-gradient(90deg, rgb(78 108 136 / 5%) 0 1px, transparent 1px 5rem),
+    linear-gradient(rgb(78 108 136 / 4%) 0 1px, transparent 1px 5rem);
+  background-size: 5rem 5rem;
+  mask-image: linear-gradient(to bottom, black, transparent 70%);
+  opacity: 0.32;
+}
+
+.samsara-app-background {
+  background:
+    radial-gradient(circle at 88% 10%, rgb(96 137 173 / 10%), transparent 26rem),
+    radial-gradient(circle at 16% 84%, rgb(145 170 192 / 7%), transparent 30rem);
+  inset: 0;
+  pointer-events: none;
+  position: fixed;
+  z-index: 0;
+}
+
+.samsara-app-ambient-anchor {
+  bottom: -12rem;
+  position: fixed;
+  right: -10rem;
+  z-index: 0;
+}
+
+.samsara-sidebar,
+.samsara-topbar,
+.samsara-page-header {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%);
+}
+
+.samsara-sidebar-brand {
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 0.75rem;
+  height: 4.5rem;
+  padding: 0 1.25rem;
+}
+
+.samsara-sidebar-brand p {
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: 0.025em;
+  margin: 0;
+}
+
+.samsara-sidebar-brand span {
+  color: var(--muted);
+  display: block;
+  font-size: 0.8125rem;
+  margin-top: 0.15rem;
+}
+
+.samsara-sidebar-link {
+  position: relative;
+}
+
+.samsara-sidebar-link.is-active::after {
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  content: "";
+  height: 0.45rem;
+  opacity: 0.6;
+  position: absolute;
+  right: 0.85rem;
+  width: 0.45rem;
+}
+
+.samsara-command-trigger {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%);
+}
+
+.samsara-page-header {
+  position: relative;
+}
+
+.samsara-page-header::after {
+  background: linear-gradient(90deg, var(--accent), transparent);
+  bottom: -1px;
+  content: "";
+  height: 1px;
+  left: 1.5rem;
+  opacity: 0.5;
+  position: absolute;
+  width: min(12rem, 40%);
+}
+
+.samsara-app-shell .text-sm {
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+}
+
+.samsara-app-shell .text-xs {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.samsara-app-content h1 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.12;
+}
+
+@media (max-width: 767px) {
+  .samsara-app-ambient-anchor {
+    bottom: 4rem;
+    opacity: 0.035 !important;
+    right: -9rem;
+  }
+
+  .samsara-app-shell .text-sm {
+    font-size: 1rem;
+  }
+
+  .samsara-auth-brand-stage {
+    display: flex;
+    min-height: 10rem;
+  }
+
+  .samsara-anchor-auth {
+    --samsara-anchor-size: 12rem;
+    opacity: 0.46;
+  }
+
+  .samsara-auth-brand-copy {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .samsara-anchor-orbit-outer {
+    animation: none;
   }
 }
 
@@ -2676,450 +2790,7 @@ button {
   }
 }
 
-/* Homepage scene 05: a representative memory core connects public demo
-   sources without invoking AI services or reading private content. */
-.samsara-public-ai {
-  background: #050608;
-  color: #f4f6f8;
-  min-height: 100svh;
-  position: relative;
-}
-
-.samsara-public-ai-sticky {
-  align-items: center;
-  display: flex;
-  min-height: 100svh;
-  overflow: hidden;
-  position: relative;
-}
-
-.samsara-public-ai-sticky::before {
-  background:
-    radial-gradient(circle at 50% 56%, rgb(115 151 183 / 7%), transparent 34rem),
-    linear-gradient(180deg, transparent, rgb(255 255 255 / 1.5%) 52%, transparent);
-  content: "";
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
-}
-
-.samsara-public-ai-grain {
-  background-image: radial-gradient(circle, rgb(255 255 255 / 22%) 0 0.035rem, transparent 0.04rem);
-  background-size: 0.42rem 0.42rem;
-  inset: 0;
-  opacity: 0.018;
-  pointer-events: none;
-  position: absolute;
-  z-index: 5;
-}
-
-.samsara-public-ai-frame {
-  margin: 0 auto;
-  max-width: 84rem;
-  padding: clamp(5rem, 8vh, 7rem) clamp(1.25rem, 5vw, 5rem);
-  position: relative;
-  width: 100%;
-  z-index: 2;
-}
-
-.samsara-public-ai-copy {
-  margin: 0 auto;
-  max-width: 54rem;
-  text-align: center;
-}
-
-.samsara-public-ai-index {
-  align-items: center;
-  color: rgb(213 225 236 / 58%);
-  display: flex;
-  font-size: 0.66rem;
-  gap: 0.7rem;
-  justify-content: center;
-  margin: 0 0 1.25rem;
-}
-
-.samsara-public-ai-index i {
-  background: rgb(213 225 236 / 25%);
-  height: 1px;
-  width: 2.4rem;
-}
-
-.samsara-public-ai-copy h2 {
-  color: #f2f5f7;
-  font-size: clamp(3.25rem, 7vw, 6.25rem);
-  font-weight: 470;
-  line-height: 0.94;
-  margin: 0;
-}
-
-.samsara-public-ai-question {
-  align-items: center;
-  border-bottom: 1px solid rgb(213 225 236 / 13%);
-  border-top: 1px solid rgb(213 225 236 / 13%);
-  color: rgb(232 238 243 / 68%);
-  display: inline-flex;
-  font-size: clamp(0.92rem, 2vw, 1.08rem);
-  gap: 0.8rem;
-  margin: 1.75rem auto 0;
-  min-height: 3.4rem;
-  padding: 0.8rem 1rem;
-}
-
-.samsara-public-ai-question svg {
-  color: rgb(157 188 215 / 66%);
-  flex: 0 0 auto;
-  height: 1rem;
-  width: 1rem;
-}
-
-.samsara-public-ai-map {
-  height: min(43vw, 29rem);
-  margin: 1.25rem auto 0;
-  max-width: 48rem;
-  min-height: 24rem;
-  position: relative;
-  width: 100%;
-}
-
-.samsara-public-ai-links {
-  height: 100%;
-  inset: 0;
-  overflow: visible;
-  pointer-events: none;
-  position: absolute;
-  width: 100%;
-}
-
-.samsara-public-ai-links path {
-  fill: none;
-  stroke: rgb(175 200 222 / 25%);
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.samsara-public-ai-links circle {
-  fill: rgb(196 216 233 / 48%);
-}
-
-.samsara-public-ai-core {
-  height: min(44%, 18rem);
-  left: 50%;
-  pointer-events: none;
-  position: absolute;
-  top: 50%;
-  transform: translate3d(-50%, -50%, 0);
-  width: min(44%, 18rem);
-}
-
-.samsara-public-ai-core .samsara-public-hero-circle {
-  height: 100%;
-  left: 0;
-  position: absolute;
-  top: 0;
-  transform: none;
-  width: 100%;
-}
-
-.samsara-public-ai-core .samsara-public-hero-ring,
-.samsara-public-ai-core .samsara-public-hero-node,
-.samsara-public-ai-core .samsara-public-hero-core {
-  animation: none;
-  opacity: 1;
-  stroke-dashoffset: 0;
-}
-
-.samsara-public-ai-core-label {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  inset: 0;
-  justify-content: center;
-  position: absolute;
-}
-
-.samsara-public-ai-core-label > span {
-  color: rgb(240 244 248 / 82%);
-  font-size: clamp(1.65rem, 4vw, 2.5rem);
-  font-weight: 470;
-  line-height: 1;
-}
-
-.samsara-public-ai-core-label small {
-  color: rgb(160 190 217 / 48%);
-  font-size: 0.52rem;
-  margin-top: 0.55rem;
-}
-
-.samsara-public-ai-source {
-  align-items: center;
-  background: rgb(12 15 19 / 84%);
-  border: 1px solid rgb(213 225 236 / 14%);
-  border-radius: 0.55rem;
-  box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 28%);
-  display: flex;
-  gap: 0.7rem;
-  padding: 0.75rem 0.85rem;
-  position: absolute;
-  width: 10.8rem;
-  z-index: 2;
-}
-
-.samsara-public-ai-source svg {
-  color: rgb(157 188 215 / 62%);
-  flex: 0 0 auto;
-  height: 1rem;
-  width: 1rem;
-}
-
-.samsara-public-ai-source > span {
-  color: rgb(232 238 243 / 70%);
-  font-size: 0.67rem;
-  line-height: 1.35;
-}
-
-.samsara-public-ai-source small {
-  color: rgb(158 188 214 / 48%);
-  display: block;
-  font-size: 0.53rem;
-  font-weight: 600;
-  margin-bottom: 0.3rem;
-}
-
-.samsara-public-ai-source-diary {
-  left: 0;
-  top: 3%;
-}
-
-.samsara-public-ai-source-documents {
-  right: 0;
-  top: 3%;
-}
-
-.samsara-public-ai-source-files {
-  bottom: 3%;
-  left: 0;
-}
-
-.samsara-public-ai-source-tasks {
-  bottom: 3%;
-  right: 0;
-}
-
-.samsara-public-ai-synthesis {
-  align-items: flex-start;
-  background: rgb(12 15 19 / 78%);
-  border: 1px solid rgb(213 225 236 / 14%);
-  border-radius: 0.65rem;
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: 9rem 1fr;
-  margin: 1rem auto 0;
-  max-width: 43rem;
-  padding: 1rem 1.15rem;
-}
-
-.samsara-public-ai-synthesis > div {
-  align-items: center;
-  display: flex;
-  gap: 0.55rem;
-  min-height: 1.5rem;
-}
-
-.samsara-public-ai-synthesis small {
-  color: rgb(158 188 214 / 52%);
-  font-size: 0.55rem;
-  font-weight: 600;
-}
-
-.samsara-public-ai-pulse {
-  background: #a3c1da;
-  border-radius: 50%;
-  box-shadow: 0 0 0.8rem rgb(163 193 218 / 52%);
-  height: 0.4rem;
-  width: 0.4rem;
-}
-
-.samsara-public-ai-synthesis p {
-  color: rgb(229 235 241 / 68%);
-  font-size: 0.8rem;
-  line-height: 1.65;
-  margin: 0;
-}
-
-@media (max-width: 639px) {
-  .samsara-public-ai-frame {
-    padding: 5.5rem 1rem 6rem;
-  }
-
-  .samsara-public-ai-copy h2 {
-    font-size: clamp(3rem, 15vw, 4.5rem);
-  }
-
-  .samsara-public-ai-question {
-    line-height: 1.5;
-    margin-top: 1.4rem;
-    text-align: left;
-  }
-
-  .samsara-public-ai-map {
-    height: auto;
-    margin-top: 1.75rem;
-    min-height: 31rem;
-  }
-
-  .samsara-public-ai-core {
-    height: 13.5rem;
-    width: 13.5rem;
-  }
-
-  .samsara-public-ai-source {
-    padding: 0.65rem 0.7rem;
-    width: 8.25rem;
-  }
-
-  .samsara-public-ai-source > span {
-    font-size: 0.62rem;
-  }
-
-  .samsara-public-ai-synthesis {
-    gap: 0.75rem;
-    grid-template-columns: 1fr;
-    margin-top: 1.25rem;
-  }
-}
-
-@supports (animation-timeline: view()) {
-  .samsara-public-ai {
-    min-height: 194svh;
-    view-timeline-axis: block;
-    view-timeline-name: --samsara-ai;
-  }
-
-  .samsara-public-ai-sticky {
-    min-height: auto;
-    position: sticky;
-    top: 0;
-  }
-
-  .samsara-public-ai-copy {
-    animation: samsara-ai-copy-progress linear both;
-    animation-range: entry 3% cover 68%;
-    animation-timeline: --samsara-ai;
-  }
-
-  .samsara-public-ai-core {
-    animation: samsara-ai-core-progress linear both;
-    animation-range: entry 0% cover 76%;
-    animation-timeline: --samsara-ai;
-  }
-
-  .samsara-public-ai-links path {
-    animation: samsara-ai-link-progress linear both;
-    animation-range: entry 10% cover 78%;
-    animation-timeline: --samsara-ai;
-  }
-
-  .samsara-public-ai-source {
-    animation: samsara-ai-source-progress linear both;
-    animation-range: entry 12% cover 80%;
-    animation-timeline: --samsara-ai;
-  }
-
-  .samsara-public-ai-synthesis {
-    animation: samsara-ai-synthesis-progress linear both;
-    animation-range: entry 28% cover 86%;
-    animation-timeline: --samsara-ai;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .samsara-public-ai-copy,
-  .samsara-public-ai-core,
-  .samsara-public-ai-links path,
-  .samsara-public-ai-source,
-  .samsara-public-ai-synthesis {
-    animation: none;
-    opacity: 1;
-    will-change: auto;
-  }
-
-  .samsara-public-ai-core {
-    transform: translate3d(-50%, -50%, 0);
-  }
-}
-
-@keyframes samsara-ai-copy-progress {
-  0%,
-  18% {
-    opacity: 0;
-    transform: translate3d(0, 3rem, 0);
-  }
-
-  64%,
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes samsara-ai-core-progress {
-  0% {
-    opacity: 0.08;
-    transform: translate3d(-50%, -50%, 0) scale(1.7);
-  }
-
-  52% {
-    opacity: 0.9;
-    transform: translate3d(-50%, -50%, 0) scale(0.92);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translate3d(-50%, -50%, 0) scale(1);
-  }
-}
-
-@keyframes samsara-ai-link-progress {
-  from {
-    stroke-dashoffset: 1;
-  }
-
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes samsara-ai-source-progress {
-  0%,
-  24% {
-    opacity: 0;
-    transform: translate3d(0, 1.5rem, 0) scale(0.96);
-  }
-
-  72%,
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-@keyframes samsara-ai-synthesis-progress {
-  0%,
-  34% {
-    opacity: 0;
-    transform: translate3d(0, 1.5rem, 0);
-  }
-
-  78%,
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-/* Homepage scene 06: the public narrative resolves into a single circle and
+/* Homepage scene 05: the public narrative resolves into a single circle and
    the existing authentication destinations. */
 .samsara-public-return {
   background: #030405;
@@ -3245,7 +2916,7 @@ button {
   --return-y: -7rem;
 }
 
-.samsara-public-return-echo-intelligence {
+.samsara-public-return-echo-knowledge {
   bottom: 14%;
   right: 2%;
   --return-x: -14rem;
@@ -3397,7 +3068,7 @@ button {
   }
 
   .samsara-public-return-echo-memory,
-  .samsara-public-return-echo-intelligence {
+  .samsara-public-return-echo-knowledge {
     right: 0;
     --return-x: -6.8rem;
   }
@@ -3408,7 +3079,7 @@ button {
   }
 
   .samsara-public-return-echo-action,
-  .samsara-public-return-echo-intelligence {
+  .samsara-public-return-echo-knowledge {
     --return-y: -5.2rem;
   }
 
@@ -3578,34 +3249,8 @@ button {
 .samsara-public-trace-circle .samsara-public-hero-orbit,
 .samsara-public-memory-circle .samsara-public-hero-orbit,
 .samsara-public-action-circle .samsara-public-hero-orbit,
-.samsara-public-ai-core .samsara-public-hero-orbit,
 .samsara-public-return-circle .samsara-public-hero-orbit {
   animation: none;
-}
-
-@media (min-width: 900px) and (max-height: 820px) {
-  .samsara-public-ai-frame {
-    padding-bottom: 3rem;
-    padding-top: 3rem;
-  }
-
-  .samsara-public-ai-copy h2 {
-    font-size: clamp(3.25rem, 10vh, 4.5rem);
-  }
-
-  .samsara-public-ai-question {
-    margin-top: 1rem;
-    min-height: 3rem;
-  }
-
-  .samsara-public-ai-map {
-    height: min(38vh, 20rem);
-    min-height: 18rem;
-  }
-
-  .samsara-public-ai-synthesis {
-    margin-top: 0.5rem;
-  }
 }
 
 @media (max-width: 767px) {
@@ -3613,7 +3258,6 @@ button {
   .samsara-public-trace-grain,
   .samsara-public-memory-grain,
   .samsara-public-action-grain,
-  .samsara-public-ai-grain,
   .samsara-public-return-grain {
     display: none;
   }
@@ -3631,17 +3275,14 @@ button {
     .samsara-public-memory-node,
     .samsara-public-action-flow path,
     .samsara-public-action-intention,
-    .samsara-public-action-today li,
-    .samsara-public-ai-links path,
-    .samsara-public-ai-source {
+    .samsara-public-action-today li {
       animation: none;
       opacity: 1;
       transform: none;
     }
 
     .samsara-public-memory-links path,
-    .samsara-public-action-flow path,
-    .samsara-public-ai-links path {
+    .samsara-public-action-flow path {
       stroke-dashoffset: 0;
     }
 
@@ -3655,7 +3296,6 @@ button {
   .samsara-public-trace,
   .samsara-public-memory,
   .samsara-public-action,
-  .samsara-public-ai,
   .samsara-public-return {
     min-height: 100svh;
     view-timeline-name: none;
@@ -3664,9 +3304,35 @@ button {
   .samsara-public-trace-sticky,
   .samsara-public-memory-sticky,
   .samsara-public-action-sticky,
-  .samsara-public-ai-sticky,
   .samsara-public-return-sticky {
     position: relative;
     top: auto;
   }
+}
+
+/* Public type scale is declared after the scene rules so it remains authoritative. */
+.samsara-public-hero-brand > small,
+.samsara-public-hero-kicker,
+.samsara-public-hero-index,
+.samsara-public-trace-index,
+.samsara-public-memory-index,
+.samsara-public-action-index,
+.samsara-public-return-index {
+  font-size: 0.8125rem;
+}
+
+.samsara-public-hero-profile-link,
+.samsara-public-hero-primary,
+.samsara-public-hero-secondary,
+.samsara-public-return-primary,
+.samsara-public-return-secondary {
+  font-size: 0.9375rem;
+}
+
+.samsara-public-trace-copy > p,
+.samsara-public-memory-copy > p,
+.samsara-public-action-copy > p,
+.samsara-public-return-copy > p {
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.75;
 }

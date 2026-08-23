@@ -1,24 +1,18 @@
 export type AIIntent =
-  | "chat"
   | "summarizeDiary"
   | "planTodos"
   | "organizeFiles"
   | "studyAssistant"
-  | "searchKnowledge"
-  | "analyzeFund"
-  | "analyzeFinancialNews"
-  | "generateFundReport";
+  | "searchKnowledge";
 
 export type AIModule =
   | "dashboard"
   | "todos"
   | "notes"
   | "diary"
-  | "files"
-  | "ai"
-  | "funds";
+  | "files";
 
-export type AIContextSource = "diary" | "todo" | "document" | "file" | "fund" | "system";
+export type AIContextSource = "diary" | "todo" | "document" | "file" | "system";
 
 export type AIContextItem = {
   id: string;
@@ -35,7 +29,7 @@ export type AIRequestContext = {
   input: Record<string, unknown>;
   contextItems?: AIContextItem[];
   relatedEntity?: {
-    type: "todo" | "note" | "diary" | "file" | "fund";
+    type: "todo" | "note" | "diary" | "file";
     id: string;
   };
 };

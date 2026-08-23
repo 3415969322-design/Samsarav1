@@ -7,20 +7,19 @@ import type { SessionPayload } from "@/lib/auth/session";
 import { useTheme } from "@/components/theme/theme-provider";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/i18n/language-provider";
-import { SamsaraLaceAnchor } from "@/components/ui/samsara-lace-anchor";
+import { SamsaraAnchor } from "@/components/ui/samsara-anchor";
 
 export function TopBar({ session }: { session: SessionPayload }) {
   const { theme, toggleTheme } = useTheme();
   const { t } = useLanguage();
 
   return (
-    <header className="samsara-persistent-surface sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line/80 bg-panel/88 px-3 shadow-sm shadow-black/[0.03] backdrop-blur-xl sm:h-16 sm:px-6">
+    <header className="samsara-topbar sticky top-0 z-30 flex h-16 items-center justify-between border-b border-line bg-panel/82 px-3 backdrop-blur-xl sm:px-6">
       <div className="flex min-w-0 flex-1 items-center gap-3">
-        <SamsaraLaceAnchor className="sm:hidden" variant="mobile-topbar" />
-        <SamsaraLaceAnchor className="hidden xl:block" variant="topbar" />
+        <SamsaraAnchor className="lg:hidden" variant="mobile" />
         <button
           aria-keyshortcuts="Control+K Meta+K"
-          className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg border border-line/85 bg-background/72 px-3 text-left text-sm text-muted transition-colors duration-150 hover:border-accent/45 hover:bg-background hover:text-foreground sm:max-w-md"
+          className="samsara-command-trigger flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg border border-line bg-background/60 px-3 text-left text-[0.9375rem] text-muted transition-colors duration-150 hover:border-accent/55 hover:bg-background/90 hover:text-foreground sm:max-w-lg"
           onClick={() => window.dispatchEvent(new Event("samsara:open-command-palette"))}
           type="button"
         >
@@ -46,7 +45,7 @@ export function TopBar({ session }: { session: SessionPayload }) {
         <LanguageToggle className="hidden h-11 px-3 sm:inline-flex" />
         <div className="hidden text-right sm:block">
           <p className="text-sm font-medium">{session.displayName}</p>
-          <p className="text-xs text-muted">{session.email}</p>
+          <p className="text-[0.8125rem] text-muted">{session.email}</p>
         </div>
         <form action={logoutAction} className="hidden sm:block">
           <Button aria-label={t("topbar.logout")} className="h-11 w-11 px-0" type="submit">
