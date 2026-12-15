@@ -1,0 +1,295 @@
+.page {
+  --ink: #f4f6fa;
+  --muted: #b0bfce;
+  --line: #28333f;
+  background: #050608;
+  color: var(--ink);
+  min-height: 100svh;
+  position: relative;
+}
+
+.header,
+.heroInner,
+.band {
+  margin-inline: auto;
+  max-width: 76rem;
+  padding-inline: 2.5rem;
+}
+
+.header {
+  align-items: center;
+  display: flex;
+  gap: 1.25rem;
+  justify-content: space-between;
+  min-height: 4.5rem;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+}
+
+.header nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.header a {
+  align-items: center;
+  display: inline-flex;
+  min-height: 44px;
+}
+
+.wordmark {
+  font-weight: 750;
+}
+
+.page .hero {
+  display: block;
+  min-height: 0;
+}
+
+.heroInner {
+  padding-block: 9.5rem 2.25rem;
+  position: relative;
+}
+
+.circle {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.circle :global(.samsara-public-hero-circle) {
+  height: min(53vw, 35rem);
+  left: 77%;
+  top: 49%;
+  width: min(53vw, 35rem);
+}
+
+.introduction h1 {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 6rem;
+  gap: 0 0.25em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.hello {
+  font-size: 0.7em;
+  font-weight: 550;
+}
+
+.introduction :global(.portfolio-person-name) {
+  --name-blue: #80aaff;
+  --name-red: #ff8073;
+  --name-amber: #ffc453;
+}
+
+.introduction p {
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  margin: 1.15rem 0 0.8rem;
+  max-width: 29rem;
+}
+
+.overview {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 2.45rem 0 0;
+  max-width: 63rem;
+  padding-block: 0.95rem 0;
+}
+
+.overview dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.overview dd {
+  margin: 0;
+}
+
+.overview a {
+  align-items: center;
+  display: inline-flex;
+  font-weight: 620;
+  min-height: 44px;
+}
+
+.textLink {
+  align-items: center;
+  color: #b5ceff;
+  display: inline-flex;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  gap: 0.55rem;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.textLink svg {
+  height: 1rem;
+  width: 1rem;
+}
+
+.page a:hover {
+  color: #d8e6ff;
+}
+
+.band {
+  padding-block: 1.7rem 2.4rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.band h2 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin: 0 0 1.4rem;
+}
+
+.project {
+  align-items: center;
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+}
+
+.projectMedia {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 0;
+  overflow: hidden;
+}
+
+.projectImage {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.projectCopy h3,
+.entry h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.stack,
+.timeline dd,
+.points {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.stack {
+  margin-block: 0.7rem;
+}
+
+.entry {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0.6rem 2.5rem;
+  grid-template-columns: minmax(0, 0.63fr) minmax(0, 1fr);
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+}
+
+.points {
+  list-style: disc;
+  margin: 0.55rem 0 0.4rem;
+  padding-inline-start: 1.15rem;
+}
+
+.points li + li {
+  margin-top: 0.4rem;
+}
+
+.stack {
+  font-size: 0.875rem;
+}
+
+.timeline {
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+
+.timeline > div {
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 0.5rem 1.5rem;
+  grid-template-columns: minmax(5rem, 0.35fr) minmax(0, 1fr);
+  padding-block: 1rem;
+}
+
+.timeline dt {
+  font-weight: 650;
+}
+
+.timeline dd {
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .header,
+  .heroInner,
+  .band {
+    padding-inline: 1.125rem;
+  }
+
+  .header nav {
+    gap: 1rem;
+  }
+
+  .heroInner {
+    padding-block: 6.25rem 1.35rem;
+  }
+
+  .circle :global(.samsara-public-hero-circle) {
+    height: 19rem;
+    left: 88%;
+    opacity: 0.47;
+    top: 35%;
+    width: 19rem;
+  }
+
+  .introduction h1 {
+    font-size: 4rem;
+    gap: 0.2em;
+  }
+
+  .introduction p {
+    font-size: 1rem;
+  }
+
+  .overview {
+    gap: 0;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0.7rem;
+    padding-block: 0.3rem 0;
+  }
+
+  .overview > div {
+    align-items: center;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+
+  .project,
+  .entry {
+    gap: 0.8rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 375px) {
+  .introduction h1 {
+    font-size: 3.75rem;
+  }
+}

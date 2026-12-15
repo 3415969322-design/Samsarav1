@@ -6,6 +6,7 @@ import { ArrowDown, ArrowLeft, ArrowUpRight, CornerDownRight } from "lucide-reac
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { PortfolioName } from "@/features/portfolio/portfolio-name";
 import {
   portfolioJourney,
   portfolioMemories,
@@ -28,23 +29,12 @@ export function PortfolioExperience() {
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       if (reduceMotion) {
-        gsap.set(".portfolio-greeting-clip", { attr: { width: 1100 } });
         return;
       }
 
       const entrance = gsap.timeline({ defaults: { ease: "power3.out" } });
 
       entrance
-        .fromTo(
-          ".portfolio-greeting-clip",
-          { attr: { width: 0 } },
-          { attr: { width: 1100 }, duration: 1.2, ease: "power2.inOut" },
-        )
-        .from(
-          ".portfolio-greeting-fill",
-          { filter: "blur(12px)", opacity: 0, duration: 0.55 },
-          0.72,
-        )
         .from(
           ".portfolio-hero-meta > *",
           { opacity: 0, y: 14, duration: 0.5, stagger: 0.08 },
@@ -140,41 +130,10 @@ export function PortfolioExperience() {
 
       <section className="portfolio-hero" aria-labelledby="portfolio-greeting-title">
         <div className="portfolio-greeting-shell">
-          <h1 className="sr-only" id="portfolio-greeting-title">
-            Hello，张景舜
+          <h1 className="portfolio-greeting" id="portfolio-greeting-title" aria-label="Hello，张景舜">
+            <span className="portfolio-greeting-hello" aria-hidden="true">Hello,</span>
+            <PortfolioName />
           </h1>
-          <svg
-            aria-hidden="true"
-            className="portfolio-greeting"
-            preserveAspectRatio="xMidYMid meet"
-            viewBox="0 0 1100 220"
-          >
-            <defs>
-              <clipPath id="portfolio-greeting-reveal">
-                <rect className="portfolio-greeting-clip" height="220" width="0" x="0" y="0" />
-              </clipPath>
-            </defs>
-            <g clipPath="url(#portfolio-greeting-reveal)">
-              <text
-                className="portfolio-greeting-stroke"
-                dominantBaseline="middle"
-                textAnchor="middle"
-                x="550"
-                y="112"
-              >
-                Hello，张景舜
-              </text>
-              <text
-                className="portfolio-greeting-fill"
-                dominantBaseline="middle"
-                textAnchor="middle"
-                x="550"
-                y="112"
-              >
-                Hello，张景舜
-              </text>
-            </g>
-          </svg>
         </div>
 
         <div className="portfolio-hero-meta">

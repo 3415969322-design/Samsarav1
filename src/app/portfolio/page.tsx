@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { canAccessPortfolio } from "@/features/portfolio/access";
 import { PortfolioExperience } from "@/features/portfolio/portfolio-experience";
 import { requireSession } from "@/lib/auth/server";
 
@@ -8,7 +10,11 @@ export const metadata: Metadata = {
 };
 
 export default async function PortfolioPage() {
-  await requireSession();
+  const session = await requireSession();
+
+  if (!canAccessPortfolio(session)) {
+    notFound();
+  }
 
   return <PortfolioExperience />;
 }

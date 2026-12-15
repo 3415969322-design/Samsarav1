@@ -22,6 +22,8 @@ import {
 } from "@/components/ui/section-card";
 import { createTodoAction } from "@/features/todos/actions";
 import { DashboardPortfolioEntry } from "@/features/portfolio/dashboard-entry";
+import { canAccessPortfolio } from "@/features/portfolio/access";
+import { requireSession } from "@/lib/auth/server";
 import type { TranslationKey } from "@/lib/i18n/dictionary";
 
 const quickActions = [
@@ -95,14 +97,15 @@ const moduleCards = [
   titleKey: TranslationKey;
 }[];
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const session = await requireSession();
   const today = new Intl.DateTimeFormat("en", {
     dateStyle: "full",
   }).format(new Date());
 
   return (
     <div className="space-y-6 lg:space-y-8">
-      <DashboardPortfolioEntry />
+      {canAccessPortfolio(session) ? <DashboardPortfolioEntry /> : null}
 
       <section className="grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(20rem,0.65fr)]">
         <SectionCard className="p-5 sm:p-6 lg:p-8" interactive>
